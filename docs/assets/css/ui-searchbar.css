@@ -1,0 +1,79 @@
+/* Thanh tìm kiếm 4 ô (trang chủ, trang Trải nghiệm): bấm từng ô để chọn nghề, điểm đến, ngày, số khách */
+.searchbar { position: relative; display: flex; align-items: center; padding: 8px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 20px; box-shadow: var(--shadow-md); }
+.sb-field { position: relative; flex: 1 1 0; min-width: 0; }
+.sb-trigger { display: grid; gap: 2px; width: 100%; padding: 8px 14px; border-radius: 14px; text-align: left; transition: background-color var(--dur) var(--ease); }
+.sb-trigger:hover { background: var(--bg-page); }
+.sb-field.is-open .sb-trigger { background: var(--bg-tint); }
+.sb-label { font: 600 14px/20px var(--font-body); color: var(--text-primary); }
+.sb-value { font-size: 16px; line-height: 24px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sb-value.is-empty { color: var(--text-subtle); }
+.sb-value.is-set { color: var(--text-primary); font-weight: 500; }
+.sb-div { width: 1px; height: 36px; background: var(--border-subtle); flex: none; }
+.searchbar > .btn { flex: none; margin-left: 4px; }
+.sb-clear { position: absolute; right: 10px; top: 50%; width: 28px; height: 28px; margin-top: -14px; border-radius: 50%; display: none; place-items: center; background: var(--bg-tint); }
+.sb-field.has-value .sb-clear { display: grid; }
+.sb-clear:hover { background: var(--bg-divider); }
+.sb-clear .i { --s: 14px; }
+
+.sb-panel { position: absolute; left: 0; top: calc(100% + 14px); z-index: 40; width: 360px; max-width: calc(100vw - 32px); padding: 16px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 20px; box-shadow: var(--shadow-lg); opacity: 0; transform: translateY(-6px); transition: opacity 180ms var(--ease), transform 200ms var(--ease-out); }
+.sb-field.is-open .sb-panel { opacity: 1; transform: none; }
+.sb-field--right .sb-panel { left: auto; right: 0; }
+.sb-panel__title { font: 600 14px/20px var(--font-body); color: var(--text-muted); margin: 4px 4px 10px; }
+.sb-input { width: 100%; height: 44px; padding: 0 14px 0 40px; border-radius: 12px; border: 1px solid var(--border-subtle); background: var(--bg-page) url("../icons/icon-search.svg") 12px 50% / 18px no-repeat; font-size: 15px; margin-bottom: 8px; }
+.sb-input:focus { outline: none; border-color: var(--border-strong); background-color: var(--bg-surface); }
+.sb-options { display: grid; gap: 2px; max-height: 300px; overflow: auto; }
+.sb-opt { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px 10px; border-radius: 12px; text-align: left; transition: background-color var(--dur) var(--ease); }
+.sb-opt:hover, .sb-opt:focus-visible { background: var(--bg-page); outline: none; }
+.sb-opt[aria-selected="true"] { background: var(--bg-brand-soft); }
+.sb-opt img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex: none; }
+.sb-opt__ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--bg-tint); flex: none; }
+.sb-opt__ico .i { --s: 18px; }
+.sb-opt b { display: block; font-weight: 600; font-size: 15px; line-height: 22px; }
+.sb-opt small { display: block; color: var(--text-muted); font-size: 13px; line-height: 18px; }
+.sb-opt__tick { margin-left: auto; color: var(--text-brand); opacity: 0; }
+.sb-opt[aria-selected="true"] .sb-opt__tick { opacity: 1; }
+.sb-empty { padding: 16px 10px; color: var(--text-muted); font-size: 14px; }
+
+/* Lịch */
+.sb-panel--cal { width: 380px; }
+.cal-quick { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.cal-quick .chip { height: 32px; padding: 0 12px; font-size: 13px; }
+.cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.cal-head b { font: 600 16px/24px var(--font-display); font-variation-settings: "opsz" 14; }
+.cal-nav { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; transition: background-color var(--dur) var(--ease); }
+.cal-nav:hover { background: var(--bg-tint); }
+.cal-nav[disabled] { opacity: .25; pointer-events: none; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; }
+.cal-grid .wd { font-size: 12px; line-height: 28px; color: var(--text-subtle); font-weight: 600; }
+.cal-day { height: 44px; border-radius: 12px; font-size: 14px; font-weight: 500; position: relative; transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease); }
+.cal-day:hover { background: var(--bg-tint); }
+.cal-day.is-weekend { color: var(--text-brand); }
+.cal-day.has-slot::after { content: ""; position: absolute; left: 50%; bottom: 6px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--teal-500); }
+.cal-day[aria-pressed="true"] { background: var(--bg-inverse); color: var(--text-on-dark); }
+.cal-day[aria-pressed="true"]::after { background: var(--yellow-400); }
+.cal-day[disabled] { color: var(--neutral-300); pointer-events: none; }
+.cal-day.is-today { box-shadow: inset 0 0 0 1px var(--border-muted); }
+.cal-note { margin-top: 10px; font-size: 12px; line-height: 16px; color: var(--text-muted); display: flex; align-items: center; gap: 6px; }
+.cal-note::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--teal-500); }
+
+/* Số khách */
+.sb-panel--guests { width: 320px; }
+.guest-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 4px; }
+.guest-row b { display: block; font-weight: 600; }
+.guest-row small { display: block; color: var(--text-muted); font-size: 13px; line-height: 18px; }
+.guest-note { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: var(--bg-secondary-soft); color: var(--text-secondary); font-size: 13px; line-height: 18px; }
+
+@media (max-width: 1100px) {
+  .searchbar { flex-wrap: wrap; padding: 8px; }
+  .sb-field { flex: 1 1 45%; }
+  .sb-div:nth-of-type(2) { display: none; }
+  .searchbar > .btn { width: 100%; margin: 8px 0 0; }
+}
+@media (max-width: 640px) {
+  .searchbar { flex-direction: column; align-items: stretch; border-radius: 18px; }
+  .sb-field { flex: none; }
+  .sb-div { width: auto; height: 1px; margin: 0 12px; }
+  .sb-div:nth-of-type(2) { display: block; }
+  .sb-panel, .sb-panel--cal, .sb-panel--guests { position: static; width: 100%; max-width: none; margin-top: 6px; box-shadow: none; transform: none; }
+  .sb-field:not(.is-open) .sb-panel { display: none; }
+}

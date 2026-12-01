@@ -1,0 +1,117 @@
+/* Chạm Nghề · design tokens, lấy từ biến và kiểu chữ trong Figma (WKZso7bLEiQKsOFqLMLQLH) */
+:root {
+  /* Primitives */
+  --neutral-0: #ffffff;
+  --neutral-25: #fffcf8;
+  --neutral-50: #f8f4ee;
+  --neutral-100: #f0eae2;
+  --neutral-200: #e3dbd0;
+  --neutral-300: #cbc1b4;
+  --neutral-400: #a89e92;
+  --neutral-500: #857b70;
+  --neutral-600: #675e55;
+  --neutral-700: #4a433c;
+  --neutral-800: #312c27;
+  --neutral-900: #1c1916;
+  --orange-50: #fff4ee;
+  --orange-100: #ffe2d3;
+  --orange-200: #ffc2a6;
+  --orange-300: #ff9a70;
+  --orange-400: #f7763f;
+  --orange-500: #e8582a;
+  --orange-600: #cc4616;
+  --orange-700: #a53712;
+  --orange-800: #7a2a10;
+  --orange-900: #4f1c0b;
+  --teal-50: #eaf7f5;
+  --teal-100: #cdede8;
+  --teal-200: #9ddad0;
+  --teal-300: #62c2b3;
+  --teal-400: #2fa796;
+  --teal-500: #0e8c7d;
+  --teal-600: #0a7366;
+  --teal-700: #095c52;
+  --teal-800: #08463f;
+  --teal-900: #06302c;
+  --yellow-50: #fff9e6;
+  --yellow-100: #fff0bf;
+  --yellow-300: #ffda6b;
+  --yellow-400: #ffc93d;
+  --yellow-500: #f5b200;
+  --yellow-700: #9c6e00;
+
+  /* Semantic */
+  --bg-page: var(--neutral-50);
+  --bg-surface: var(--neutral-0);
+  --bg-tint: var(--neutral-100);
+  --bg-divider: var(--neutral-200);
+  --bg-subtle: var(--neutral-25);
+  --bg-brand: var(--orange-600);
+  --bg-brand-hover: var(--orange-700);
+  --bg-brand-soft: var(--orange-50);
+  --bg-brand-vivid: var(--orange-500);
+  --bg-accent: var(--yellow-400);
+  --bg-accent-soft: var(--yellow-100);
+  --bg-nature: var(--teal-500);
+  --bg-secondary: var(--teal-600);
+  --bg-secondary-strong: var(--teal-800);
+  --bg-secondary-soft: var(--teal-50);
+  --bg-inverse: var(--neutral-900);
+  --bg-scrim: rgba(28, 25, 22, 0.56);
+
+  --text-primary: var(--neutral-900);
+  --text-muted: var(--neutral-600);
+  --text-subtle: var(--neutral-500);
+  --text-brand: var(--orange-600);
+  --text-on-brand: var(--neutral-0);
+  --text-on-dark: var(--neutral-25);
+  --text-accent: var(--yellow-400);
+  --text-nature: var(--teal-600);
+  --text-secondary: var(--teal-700);
+
+  --border-strong: var(--neutral-900);
+  --border-subtle: var(--neutral-200);
+  --border-muted: var(--neutral-400);
+  --border-brand: var(--orange-600);
+  --border-accent: var(--yellow-400);
+  --border-nature: var(--teal-500);
+  --border-on-dark: var(--neutral-25);
+
+  --status-success: #1e9e5a;
+  --status-warning: #f59e0b;
+  --status-error: #d93a2b;
+  --status-info: #2563eb;
+
+  /* Space, radius */
+  --space-4: 4px; --space-8: 8px; --space-12: 12px; --space-16: 16px; --space-20: 20px;
+  --space-24: 24px; --space-32: 32px; --space-40: 40px; --space-48: 48px; --space-56: 56px;
+  --space-64: 64px; --space-72: 72px; --space-96: 96px; --space-112: 112px;
+  --radius-sm: 6px;
+  --radius-tag: 13px;
+  --radius-card: 16px;
+  --radius-dialog: 24px;
+  --radius-pill: 999px;
+
+  /* Type */
+  --font-display: "Bricolage Grotesque", "Be Vietnam Pro", system-ui, sans-serif;
+  --font-body: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Elevation */
+  --shadow-sm: 0 2px 8px rgba(28, 25, 22, 0.06);
+  --shadow-md: 0 12px 32px rgba(28, 25, 22, 0.12);
+  --shadow-lg: 0 24px 64px rgba(28, 25, 22, 0.18);
+
+  /* Layout */
+  --max: 1440px;
+  --pad: 64px;
+  --header-h: 80px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur: 200ms;
+}
+
+@media (max-width: 1200px) { :root { --pad: 40px; } }
+@media (max-width: 900px) { :root { --pad: 24px; --header-h: 68px; } }
+@media (max-width: 480px) { :root { --pad: 20px; } }

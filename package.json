@@ -1,0 +1,14 @@
+{
+  "name": "chamnghe",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Chạm Nghề: đặt buổi làm thử nghề thủ công ở các làng nghề miền Tây",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "serve": "node tools/serve.mjs"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
+  }
+}
