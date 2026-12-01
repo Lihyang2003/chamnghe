@@ -30,6 +30,8 @@ docs/assets/js/data-*.js   Dữ liệu trải nghiệm, nghề, làng nghề, c�
 docs/assets/js/p-*.js      Tương tác riêng của từng trang
 tools/build.mjs            Ghép trang
 tools/figma-assets.mjs     Tải ảnh, icon từ Figma về docs/assets (ảnh đổi sang WebP)
+tools/photo-credits.mjs    Tạo trang Nguồn ảnh từ tools/photo-credits.json (ảnh wm-* lấy từ Wikimedia Commons)
+tools/check-links.mjs      Kiểm tra link, ảnh, #neo hỏng
 ```
 
 Sửa nội dung trang: sửa `src/pages/...` rồi chạy `npm run build`. Không sửa trực tiếp các file `.html` trong `docs/` vì sẽ bị ghi đè.
@@ -37,3 +39,7 @@ Sửa nội dung trang: sửa `src/pages/...` rồi chạy `npm run build`. Khô
 ## Đăng lên GitHub Pages
 
 Repo đặt Pages ở nhánh `main`, thư mục `/docs`. Mỗi lần đẩy code lên `main`, trang web tự cập nhật sau khoảng một phút.
+
+## Ảnh minh hoạ
+
+Ảnh có tên `wm-*.webp` là ảnh minh hoạ lấy từ Wikimedia Commons (CC BY, CC BY-SA, CC0), dùng tạm cho các làng nghề chưa có ảnh riêng. Tác giả và giấy phép từng ảnh ghi ở trang `nguon-anh.html`. Khi thay bằng ảnh tự chụp, xoá ảnh cũ rồi chạy `node tools/photo-credits.mjs && npm run build`.

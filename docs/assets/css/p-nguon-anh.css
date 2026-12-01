@@ -1,0 +1,13 @@
+/* Trang Nguồn ảnh */
+.credits { padding: 40px 0 96px; }
+.credits .crumbs { margin-bottom: 24px; }
+.credits__lead { max-width: 720px; margin: 12px 0 40px; }
+.credits__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 32px; }
+.credit { display: flex; gap: 16px; align-items: center; padding: 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); transition: border-color var(--dur) var(--ease); }
+.credit:hover { border-color: var(--border-muted); }
+.credit__img { flex: none; width: 160px; height: 120px; border-radius: 12px; }
+.credit__text { display: grid; gap: 6px; min-width: 0; font-size: 14px; line-height: 20px; color: var(--text-muted); }
+.credit__text b { font: 600 16px/24px var(--font-body); color: var(--text-primary); }
+.credit__text .link-arrow { font-size: 14px; }
+@media (max-width: 900px) { .credits__list { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .credit { align-items: flex-start; } .credit__img { width: 96px; height: 80px; } }
