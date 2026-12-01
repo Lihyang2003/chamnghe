@@ -33,7 +33,7 @@ const dataJs = list('assets/js', /^data-.*\.js$/);
 // cache-busting: ?v=<băm nội dung>
 const ver = rel => { const p = path.join(out, rel); return exists(p) ? crypto.createHash('md5').update(fs.readFileSync(p)).digest('hex').slice(0, 8) : '0'; };
 const css = rel => `<link rel="stylesheet" href="${rel}?v=${ver(rel)}">`;
-const js = rel => `<script src="${rel}?v=${ver(rel)}" defer></script>`;
+const js = rel => `<script src="${rel}?v=${ver(rel)}" defer blocking="render"></script>`;
 
 function parseMeta(html) {
   const m = html.match(/^\s*<!--meta([\s\S]*?)-->/);
@@ -80,6 +80,7 @@ for (const file of pages) {
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="favicon.png">
 <script>(function(){var d=document.documentElement;d.classList.remove('no-js');d.classList.add('js');try{var u=localStorage.getItem('cn.user');if(u&&u!=='null')d.setAttribute('data-auth','in');}catch(e){}})();</script>
+<script>addEventListener('pagereveal',function(e){var s=null;try{s=sessionStorage.getItem('cn.vt-photo');sessionStorage.removeItem('cn.vt-photo');}catch(x){}if(!s||!e.viewTransition)return;var im=[].slice.call(document.querySelectorAll('main img')).filter(function(i){return i.getAttribute('src')===s&&i.getBoundingClientRect().top<innerHeight;})[0];if(!im&&/^(nghe-gom-do|lang-hoa-sa-dec|nguoi-giu-nghe|bai-viet)$/.test(document.documentElement.getAttribute('data-page')))im=[].slice.call(document.querySelectorAll('main img')).filter(function(i){var r=i.getBoundingClientRect();return r.height>240&&r.top<innerHeight;})[0];window.CN_VT={found:!!im};if(im){im.style.viewTransitionName='vt-photo';e.viewTransition.finished.catch(function(){}).then(function(){im.style.viewTransitionName='';});}});</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">

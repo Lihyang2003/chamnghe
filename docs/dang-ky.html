@@ -17,6 +17,7 @@
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="favicon.png">
 <script>(function(){var d=document.documentElement;d.classList.remove('no-js');d.classList.add('js');try{var u=localStorage.getItem('cn.user');if(u&&u!=='null')d.setAttribute('data-auth','in');}catch(e){}})();</script>
+<script>addEventListener('pagereveal',function(e){var s=null;try{s=sessionStorage.getItem('cn.vt-photo');sessionStorage.removeItem('cn.vt-photo');}catch(x){}if(!s||!e.viewTransition)return;var im=[].slice.call(document.querySelectorAll('main img')).filter(function(i){return i.getAttribute('src')===s&&i.getBoundingClientRect().top<innerHeight;})[0];if(!im&&/^(nghe-gom-do|lang-hoa-sa-dec|nguoi-giu-nghe|bai-viet)$/.test(document.documentElement.getAttribute('data-page')))im=[].slice.call(document.querySelectorAll('main img')).filter(function(i){var r=i.getBoundingClientRect();return r.height>240&&r.top<innerHeight;})[0];window.CN_VT={found:!!im};if(im){im.style.viewTransitionName='vt-photo';e.viewTransition.finished.catch(function(){}).then(function(){im.style.viewTransitionName='';});}});</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
@@ -30,31 +31,33 @@
 <link rel="stylesheet" href="assets/css/ui-lightbox.css?v=2156ad0c">
 <link rel="stylesheet" href="assets/css/ui-login-required.css?v=0e5e8a52">
 <link rel="stylesheet" href="assets/css/ui-logout.css?v=f5010bf5">
+<link rel="stylesheet" href="assets/css/ui-motion.css?v=395be392">
 <link rel="stylesheet" href="assets/css/ui-search.css?v=05e670cf">
 <link rel="stylesheet" href="assets/css/ui-searchbar.css?v=7e8821c8">
 <link rel="stylesheet" href="assets/css/ui-share.css?v=ea9311d0">
 <link rel="stylesheet" href="assets/css/ui-toast.css?v=ba0c381c">
 <link rel="stylesheet" href="assets/css/ui-welcome.css?v=2a9fe274">
 <link rel="stylesheet" href="assets/css/p-auth.css?v=3f2174d7">
-<script src="assets/js/data-crafts.js?v=c285da22" defer></script>
-<script src="assets/js/data-experiences.js?v=59082a76" defer></script>
-<script src="assets/js/data-places.js?v=d949518d" defer></script>
-<script src="assets/js/data-stories.js?v=adc13feb" defer></script>
-<script src="assets/js/data-zz-link.js?v=9f3220c1" defer></script>
-<script src="assets/js/site.js?v=e0ba2a38" defer></script>
-<script src="assets/js/ui-account-menu.js?v=437a2c8b" defer></script>
-<script src="assets/js/ui-avatar.js?v=56516e70" defer></script>
-<script src="assets/js/ui-delete-account.js?v=7376d16d" defer></script>
-<script src="assets/js/ui-filters.js?v=c553a4f2" defer></script>
-<script src="assets/js/ui-lang.js?v=fcef5464" defer></script>
-<script src="assets/js/ui-lightbox.js?v=4fbe486d" defer></script>
-<script src="assets/js/ui-login-required.js?v=f61998da" defer></script>
-<script src="assets/js/ui-logout.js?v=353b2145" defer></script>
-<script src="assets/js/ui-search.js?v=bf26d94c" defer></script>
-<script src="assets/js/ui-searchbar.js?v=9c442494" defer></script>
-<script src="assets/js/ui-share.js?v=a8792fe2" defer></script>
-<script src="assets/js/ui-welcome.js?v=399f3032" defer></script>
-<script src="assets/js/p-auth.js?v=2e76439c" defer></script>
+<script src="assets/js/data-crafts.js?v=c285da22" defer blocking="render"></script>
+<script src="assets/js/data-experiences.js?v=59082a76" defer blocking="render"></script>
+<script src="assets/js/data-places.js?v=d949518d" defer blocking="render"></script>
+<script src="assets/js/data-stories.js?v=adc13feb" defer blocking="render"></script>
+<script src="assets/js/data-zz-link.js?v=9f3220c1" defer blocking="render"></script>
+<script src="assets/js/site.js?v=e0ba2a38" defer blocking="render"></script>
+<script src="assets/js/ui-account-menu.js?v=437a2c8b" defer blocking="render"></script>
+<script src="assets/js/ui-avatar.js?v=56516e70" defer blocking="render"></script>
+<script src="assets/js/ui-delete-account.js?v=7376d16d" defer blocking="render"></script>
+<script src="assets/js/ui-filters.js?v=c553a4f2" defer blocking="render"></script>
+<script src="assets/js/ui-lang.js?v=fcef5464" defer blocking="render"></script>
+<script src="assets/js/ui-lightbox.js?v=4fbe486d" defer blocking="render"></script>
+<script src="assets/js/ui-login-required.js?v=f61998da" defer blocking="render"></script>
+<script src="assets/js/ui-logout.js?v=353b2145" defer blocking="render"></script>
+<script src="assets/js/ui-motion.js?v=08501bfb" defer blocking="render"></script>
+<script src="assets/js/ui-search.js?v=bf26d94c" defer blocking="render"></script>
+<script src="assets/js/ui-searchbar.js?v=9c442494" defer blocking="render"></script>
+<script src="assets/js/ui-share.js?v=a8792fe2" defer blocking="render"></script>
+<script src="assets/js/ui-welcome.js?v=399f3032" defer blocking="render"></script>
+<script src="assets/js/p-auth.js?v=2e76439c" defer blocking="render"></script>
 </head>
 <body>
 <main id="main" class="auth">
