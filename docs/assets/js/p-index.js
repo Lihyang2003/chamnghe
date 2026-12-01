@@ -52,7 +52,5 @@
     $$('[data-pin]', map).forEach(p => bind(p, p.dataset.pin));
   }
 
-  const ce = $('[data-count-exp]'); if (ce) ce.textContent = 'Xem tất cả ' + D.experiences.length + ' trải nghiệm';
-  const cc = $('[data-count-craft]'); if (cc) cc.textContent = 'Xem ' + D.crafts.length + ' nghề';
   initWeekend(); initCrafts(); initProvinces();
 })();

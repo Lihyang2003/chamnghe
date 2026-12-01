@@ -25,9 +25,6 @@
   const withState = patch => Object.assign({}, state, patch);
   const cards = items => items.map((c, i) => D.renderCraft(c).replace('<article ', '<article style="--n:' + i + '" ')).join('');
 
-  /* Câu giới thiệu đếm theo dữ liệu thật */
-  const intro = $('[data-intro]');
-  if (intro) intro.textContent = D.crafts.length + ' nghề ở ' + D.provinces.length + ' tỉnh, chia làm ' + D.craftGroups.length + ' nhóm. Nghề nào đang có nơi nhận khách thì có nhãn “Có nơi làm thử”.';
 
   function renderChips() {
     $$('[data-group]', chips).forEach(b => {
