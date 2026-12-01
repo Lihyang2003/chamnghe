@@ -2,3 +2,4 @@ node_modules/
 .figma/
 .taste-skill/
 shots/
+.netlify/
