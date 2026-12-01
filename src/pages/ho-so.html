@@ -1,0 +1,84 @@
+<!--meta
+title: Hồ sơ · Chạm Nghề
+description: Thông tin tài khoản Chạm Nghề của bạn.
+nav:
+css: p-auth, p-account
+js: p-auth, p-account
+-->
+<main id="main" class="acct">
+  <div class="wrap acct__in">
+    <aside class="acct-side" data-acct-side aria-label="Tài khoản"></aside>
+    <div class="acct-main">
+      <header class="acct-head">
+        <h1 class="t-h1">Hồ sơ</h1>
+        <p>Thông tin này giúp nghệ nhân biết ai sắp đến, và để Chạm Nghề gợi ý chỗ hợp với bạn.</p>
+      </header>
+      <div class="pf-avatar">
+        <span class="pf-avatar__img" data-pf-avatar><img src="assets/img/4052e65750.webp" alt="Ảnh đại diện của bạn" width="96" height="96" data-user-avatar></span>
+        <button class="btn btn-outline btn--44" type="button" data-open="avatar"><span class="i i-camera"></span>Đổi ảnh</button>
+        <button class="btn btn-text btn--44" type="button" data-pf-remove-avatar>Xóa ảnh</button>
+      </div>
+      <form class="pf-form" data-profile novalidate>
+        <div class="pf-row">
+          <div class="field">
+            <label class="field__label" for="pf-name">Họ và tên</label>
+            <input class="inp" id="pf-name" name="name" type="text" autocomplete="name" required aria-describedby="pf-name-err">
+            <p class="ferr" id="pf-name-err" aria-live="polite"><span><span class="i i-alert"></span><span data-msg></span></span></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="pf-year">Năm sinh</label>
+            <select class="inp" id="pf-year" name="birthYear" autocomplete="bday-year"></select>
+          </div>
+        </div>
+        <div class="pf-row">
+          <div class="field">
+            <label class="field__label" for="pf-email">Email</label>
+            <div class="pf-email">
+              <input class="inp" id="pf-email" name="email" type="email" autocomplete="email" readonly aria-describedby="pf-email-note">
+              <span class="pf-verified" id="pf-email-note"><span class="i i-check"></span>Đã xác minh</span>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="pf-phone">Số điện thoại (có Zalo)</label>
+            <input class="inp" id="pf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0901 234 567" aria-describedby="pf-phone-err">
+            <p class="ferr" id="pf-phone-err" aria-live="polite"><span><span class="i i-alert"></span><span data-msg></span></span></p>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field__label" for="pf-city">Nơi bạn sống</label>
+          <select class="inp" id="pf-city" name="city" autocomplete="address-level1">
+            <option>TP.HCM</option>
+            <option>Hà Nội</option>
+            <option>Đà Nẵng</option>
+            <option>Cần Thơ</option>
+            <option>Vĩnh Long</option>
+            <option>Đồng Tháp</option>
+            <option>An Giang</option>
+            <option>Bình Dương</option>
+            <option>Đồng Nai</option>
+            <option>Long An</option>
+            <option>Nơi khác</option>
+          </select>
+        </div>
+        <fieldset class="pf-chips-wrap">
+          <legend>Nghề bạn muốn thử</legend>
+          <div class="pchips" data-pf-chips>
+            <button class="pchip" type="button" data-ids="gom-do" aria-pressed="false"><span class="i i-check"></span>Gốm</button>
+            <button class="pchip" type="button" data-ids="det-chieu" aria-pressed="false"><span class="i i-check"></span>Dệt chiếu</button>
+            <button class="pchip" type="button" data-ids="lua-tan-chau" aria-pressed="false"><span class="i i-check"></span>Lụa</button>
+            <button class="pchip" type="button" data-ids="keo-dua banh-pia banh-trang" aria-pressed="false"><span class="i i-check"></span>Bánh kẹo</button>
+            <button class="pchip" type="button" data-ids="lang-hoa" aria-pressed="false"><span class="i i-check"></span>Làng hoa</button>
+            <button class="pchip" type="button" data-ids="don-ca" aria-pressed="false"><span class="i i-check"></span>Đờn ca tài tử</button>
+            <button class="pchip" type="button" data-ids="dan-lat" aria-pressed="false"><span class="i i-check"></span>Đan lát</button>
+          </div>
+        </fieldset>
+        <hr class="divider">
+        <div class="pf-actions">
+          <button class="btn btn-primary btn--48s" type="submit">Lưu thay đổi</button>
+          <button class="btn btn-outline btn--48s" type="button" data-pf-cancel>Hủy</button>
+          <span class="pf-dirty" data-pf-dirty aria-live="polite"></span>
+        </div>
+      </form>
+    </div>
+  </div>
+</main>

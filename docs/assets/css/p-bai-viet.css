@@ -1,0 +1,72 @@
+/* Trang 5.1 · Bài viết (Figma 372:3483) */
+.i-link { --i: url(../icons/icon-link-3.svg); }
+.i-share { --i: url(../icons/icon-share-2.svg); }
+
+/* Thanh tiến độ đọc, nằm ngay dưới header */
+.read-progress { position: fixed; z-index: 49; left: 0; right: 0; top: calc(var(--header-h) + 1px); height: 3px; pointer-events: none; }
+.read-progress span { display: block; height: 100%; background: var(--bg-brand); transform: scaleX(0); transform-origin: 0 50%; transition: transform 80ms linear; border-radius: 0 2px 2px 0; }
+
+.art-col { width: 100%; max-width: calc(760px + 2 * var(--pad)); margin-inline: auto; padding-inline: var(--pad); }
+.art-col--body { max-width: calc(720px + 2 * var(--pad)); }
+
+/* Đầu bài */
+.art-head { padding: 40px 0 32px; }
+.art-col--head { display: grid; gap: 14px; justify-items: start; }
+.art-col--head > * { max-width: 100%; }
+.art-meta { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 8px; }
+.art-acts { display: flex; gap: 0; margin-right: -10px; }
+.art-act { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: var(--text-primary); transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), transform 120ms var(--ease); }
+.art-act:hover { background: var(--bg-tint); color: var(--text-brand); }
+.art-act:active { transform: scale(0.92); }
+.art-act .i { --s: 20px; }
+.art-act.is-done { color: var(--status-success); }
+.art-act--save[aria-pressed="true"] { color: var(--text-brand); }
+.art-act--save[aria-pressed="true"] .i { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 17.08C5.83 13.83 2.5 11.17 2.5 7.67 2.5 5.42 4.25 3.75 6.33 3.75c1.5 0 2.84.83 3.67 2.25.83-1.42 2.17-2.25 3.67-2.25 2.08 0 3.83 1.67 3.83 3.92 0 3.5-3.33 6.16-7.5 9.41z' stroke='black' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.art-act--save.is-pop { animation: pop 420ms var(--ease-out); }
+
+/* Ảnh: bấm để phóng to */
+.art-photo { display: block; width: 100%; padding: 0; cursor: zoom-in; }
+.art-photo > img { transition: transform 700ms var(--ease-out); }
+.art-photo:hover > img { transform: scale(1.02); }
+.art-hero { display: grid; gap: 8px; padding-bottom: 8px; }
+.art-hero .art-photo { height: 580px; border-radius: 20px; }
+
+/* Thân bài */
+.art-body { padding: 48px 0 64px; }
+.art-col--body { display: grid; gap: 24px; justify-items: start; }
+.art-col--body > * { max-width: 100%; }
+.art-col--body > p { font-size: 18px; line-height: 28px; }
+.art-quote { border-left: 3px solid var(--border-brand); padding: 4px 0 4px 24px; }
+.art-fig { width: 100%; display: grid; gap: 24px; }
+.art-photo--body { height: 440px; }
+.try-box { width: 100%; display: flex; align-items: center; gap: 16px; padding: 16px 20px 16px 16px; border-radius: var(--radius-card); background: var(--bg-brand-soft); transition: box-shadow var(--dur) var(--ease); }
+.try-box:hover { box-shadow: 0 0 0 1px var(--orange-200); }
+.try-box img { flex: none; width: 96px; height: 80px; border-radius: 12px; object-fit: cover; }
+.try-box__txt { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.art-tags li { display: flex; }
+
+/* Đọc tiếp */
+.art-related { background: var(--bg-page); padding: 64px 0 88px; }
+.art-related .section-head { margin-bottom: 28px; }
+.art-related__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+
+@media (pointer: coarse) { .art-act { width: 44px; height: 44px; } }
+@media (max-width: 1100px) {
+  .art-related__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .art-related__grid > :nth-child(3) { display: none; }
+  .art-hero .art-photo { height: 480px; }
+}
+@media (max-width: 640px) {
+  .art-head { padding: 24px 0 24px; }
+  .art-meta { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .art-acts { margin-left: -10px; margin-right: 0; }
+  .art-hero .art-photo { height: 300px; border-radius: 16px; }
+  .art-photo--body { height: 260px; }
+  .art-body { padding: 32px 0 48px; }
+  .art-col--body > p { font-size: 17px; line-height: 28px; }
+  .try-box { flex-wrap: wrap; }
+  .try-box .btn { width: 100%; }
+  .art-related { padding: 48px 0 64px; }
+  .art-related__grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .art-related__grid > :nth-child(3) { display: flex; }
+}

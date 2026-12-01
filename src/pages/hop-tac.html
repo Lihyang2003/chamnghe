@@ -1,0 +1,135 @@
+<!--meta
+title: Hợp tác cùng nghệ nhân · Chạm Nghề
+description: Dành cho lò gốm, xưởng dệt, cơ sở bánh kẹo và nhà vườn ở miền Tây. Chạm Nghề lo phần đặt chỗ và nhắc lịch, bạn lo phần hướng dẫn.
+nav:
+css: pg-info
+js: pg-info
+-->
+<main id="main">
+  <section class="wrap page-hero" aria-labelledby="partner-title">
+    <div class="page-hero__copy" data-enter>
+      <nav class="crumbs" aria-label="Đường dẫn"><a href="index.html">Trang chủ</a><span aria-hidden="true">/</span><span aria-current="page">Hợp tác cùng nghệ nhân</span></nav>
+      <h1 class="t-h1" id="partner-title">Đón khách làm thử cùng Chạm Nghề</h1>
+      <p class="t-body-lg">Dành cho lò gốm, xưởng dệt, cơ sở bánh kẹo và nhà vườn ở miền Tây. Chạm Nghề lo phần đặt chỗ và nhắc lịch, bạn lo phần hướng dẫn.</p>
+      <div class="page-hero__actions">
+        <a class="btn btn-primary btn--52" href="#dang-ky" data-focus-target="#hp-name">Điền đăng ký</a>
+        <a class="btn btn-outline btn--52" href="tel:02923868868">Gọi 0292 3868 868</a>
+      </div>
+    </div>
+    <div class="media page-hero__media">
+      <img src="assets/img/13fb636102.webp" alt="Hai bàn tay gói kẹo dừa bằng giấy bên mâm dừa nạo" width="620" height="460" fetchpriority="high">
+    </div>
+  </section>
+
+  <section class="info-sec info-sec--tint" aria-labelledby="gain-title">
+    <div class="wrap">
+      <h2 class="t-h2 info-sec__title" id="gain-title">Bạn nhận được gì</h2>
+      <dl class="def-list">
+        <div class="def-row"><dt>Khách đặt trước</dt><dd>Biết trước ngày, giờ, số người, số điện thoại của khách.</dd></div>
+        <div class="def-row"><dt>Không phí đăng ký</dt><dd>Chạm Nghề lấy 10% trên mỗi lượt đặt thành công. Không có khách thì không mất gì.</dd></div>
+        <div class="def-row"><dt>Nhắc lịch, đổi lịch giúp bạn</dt><dd>Khách hủy hay đổi giờ đều báo qua Zalo cho bạn.</dd></div>
+        <div class="def-row"><dt>Ảnh và bài viết</dt><dd>Chạm Nghề chụp ảnh, viết giới thiệu nơi của bạn.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="info-sec" id="dang-ky" aria-labelledby="steps-title">
+    <div class="wrap partner-steps">
+      <div class="partner-steps__copy">
+        <h2 class="t-h2" id="steps-title">Bắt đầu thế nào</h2>
+        <ol class="steps">
+          <li class="step"><span class="step__no" aria-hidden="true">1</span><div><h3 class="t-h5">Gửi thông tin</h3><p class="c-muted">Điền mẫu bên cạnh hoặc gọi hotline.</p></div></li>
+          <li class="step"><span class="step__no" aria-hidden="true">2</span><div><h3 class="t-h5">Chạm Nghề đến tận nơi</h3><p class="c-muted">Xem chỗ làm, thử một buổi, chụp ảnh.</p></div></li>
+          <li class="step"><span class="step__no" aria-hidden="true">3</span><div><h3 class="t-h5">Mở lịch nhận khách</h3><p class="c-muted">Bạn chọn ngày giờ nhận khách, số người mỗi buổi.</p></div></li>
+        </ol>
+      </div>
+
+      <div class="form-card" data-form-card>
+        <form data-validate data-store="partnerRequests" data-ok-toast="Đã gửi đăng ký. Chạm Nghề sẽ gọi lại cho bạn." novalidate aria-labelledby="hp-title">
+          <h2 class="t-h4" id="hp-title">Đăng ký nhận khách</h2>
+          <fieldset>
+            <legend class="sr-only">Thông tin cơ sở</legend>
+            <div class="field">
+              <label class="field__label" for="hp-name">Tên cơ sở</label>
+              <input class="input" id="hp-name" name="name" type="text" placeholder="Ví dụ: Lò gốm Tâm Ký" autocomplete="organization" required aria-describedby="hp-name-err" data-err-required="Bạn ghi tên lò, xưởng hoặc cơ sở giúp nhé">
+              <p class="field__error" id="hp-name-err"></p>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label class="field__label" for="hp-craft">Nghề</label>
+                <div class="select-wrap">
+                  <select class="select" id="hp-craft" name="craft" required aria-describedby="hp-craft-err" data-err-required="Chọn nghề bạn đang làm">
+                    <option value="">Chọn nghề</option>
+                    <option value="gom-do">Gốm</option>
+                    <option value="gach-ngoi">Gạch, ngói</option>
+                    <option value="det-chieu">Dệt chiếu</option>
+                    <option value="lua-tan-chau">Lụa</option>
+                    <option value="keo-dua">Kẹo dừa</option>
+                    <option value="banh-pia">Bánh pía</option>
+                    <option value="banh-trang">Bánh tráng</option>
+                    <option value="lang-hoa">Làng hoa, nhà vườn</option>
+                    <option value="don-ca">Đờn ca tài tử</option>
+                    <option value="khac">Nghề khác</option>
+                  </select>
+                  <span class="i i-down"></span>
+                </div>
+                <p class="field__error" id="hp-craft-err"></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="hp-province">Tỉnh</label>
+                <div class="select-wrap">
+                  <select class="select" id="hp-province" name="province" required aria-describedby="hp-province-err" data-err-required="Chọn tỉnh nơi bạn nhận khách">
+                    <option value="">Chọn tỉnh</option>
+                    <option value="vinh-long">Vĩnh Long</option>
+                    <option value="dong-thap">Đồng Tháp</option>
+                    <option value="can-tho">Cần Thơ</option>
+                    <option value="an-giang">An Giang</option>
+                    <option value="khac">Tỉnh khác</option>
+                  </select>
+                  <span class="i i-down"></span>
+                </div>
+                <p class="field__error" id="hp-province-err"></p>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label class="field__label" for="hp-contact">Người liên hệ</label>
+                <input class="input" id="hp-contact" name="contact" type="text" placeholder="Họ và tên" autocomplete="name" required aria-describedby="hp-contact-err" data-err-required="Bạn ghi tên người liên hệ nhé">
+                <p class="field__error" id="hp-contact-err"></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="hp-phone">Số điện thoại (Zalo)</label>
+                <input class="input" id="hp-phone" name="phone" type="tel" inputmode="tel" placeholder="Số có dùng Zalo" autocomplete="tel" required data-rule="phone" aria-describedby="hp-phone-err" data-err-required="Cần số để Chạm Nghề gọi lại">
+                <p class="field__error" id="hp-phone-err"></p>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field__label" for="hp-size">Mỗi buổi nhận tối đa</label>
+              <div class="select-wrap">
+                <select class="select" id="hp-size" name="size">
+                  <option value="4">4 người</option>
+                  <option value="6">6 người</option>
+                  <option value="8" selected>8 người</option>
+                  <option value="10">10 người</option>
+                </select>
+                <span class="i i-down"></span>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field__label" for="hp-note">Ghi chú</label>
+              <textarea class="textarea" id="hp-note" name="note" rows="4" placeholder="Ngày nào bạn có thể nhận khách, có chỗ đậu xe không…"></textarea>
+            </div>
+          </fieldset>
+          <button class="btn btn-primary btn--52 btn--block" type="submit">Gửi đăng ký</button>
+          <p class="form-card__note">Chạm Nghề gọi lại trong 3 ngày làm việc.</p>
+        </form>
+        <div class="form-done" hidden tabindex="-1" role="status">
+          <span class="form-done__ico"><span class="i i-check"></span></span>
+          <h2 class="t-h4">Đã nhận đăng ký của <span data-fill="name"></span></h2>
+          <p>Chạm Nghề sẽ gọi số <b data-fill="phone"></b> trong 3 ngày làm việc để hẹn ngày đến xem chỗ làm.</p>
+          <button class="btn btn-outline btn--44" type="button" data-form-again>Gửi đăng ký khác</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

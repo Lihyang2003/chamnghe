@@ -1,0 +1,44 @@
+<!--meta
+title: Quên mật khẩu · Chạm Nghề
+description: Nhận liên kết đặt lại mật khẩu tài khoản Chạm Nghề qua email.
+layout: auth
+css: p-auth
+js: p-auth
+-->
+<main id="main" class="auth">
+  <div class="auth__side">
+    <a class="auth__logo" href="index.html" aria-label="Chạm Nghề, về trang chủ"><img src="assets/img/1fe5392305.webp" alt="" width="170" height="36"></a>
+    <div class="auth__body" data-enter>
+      <a class="auth__back" href="dang-nhap.html"><span class="i i-left"></span>Quay lại đăng nhập</a>
+      <h1 class="t-h2">Quên mật khẩu</h1>
+      <p class="auth__lead">Nhập email bạn dùng để đăng nhập. Chạm Nghề gửi liên kết đặt lại mật khẩu.</p>
+      <div class="auth__body" data-ask>
+        <form class="auth__body auth__form" data-forgot-form novalidate>
+          <div class="field">
+            <label class="field__label" for="fp-email">Email</label>
+            <input class="inp" id="fp-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="minhanh@email.com" required aria-describedby="fp-email-err">
+            <p class="ferr" id="fp-email-err" aria-live="polite"><span><span class="i i-alert"></span><span data-msg></span></span></p>
+          </div>
+          <button class="btn btn-primary btn--52 btn--block" type="submit">Gửi liên kết đặt lại</button>
+        </form>
+      </div>
+      <div class="auth__body" data-sent hidden>
+        <div class="note note--ok" role="status" tabindex="-1" data-sent-note>
+          <span class="i i-check"></span>
+          <div class="note__body">
+            <p>Đã gửi liên kết tới <span data-sent-email>email của bạn</span>. Liên kết dùng được trong 30 phút. Nhớ xem cả thư mục Quảng cáo, Spam.</p>
+            <a class="tlink" href="dat-lai-mat-khau.html" data-reset-link>Mở liên kết đặt lại</a>
+          </div>
+        </div>
+        <a class="btn btn-line btn--52 btn--block" href="mailto:" data-open-mail>Mở Gmail</a>
+        <p class="auth__alt">Không thấy thư? <button class="tlink" type="button" data-resend aria-live="polite">Gửi lại</button></p>
+        <p class="auth__alt auth__alt--mid">Gõ nhầm email? <button class="tlink tlink--muted" type="button" data-use-other>Nhập email khác</button></p>
+      </div>
+    </div>
+    <p class="auth__foot">© 2026 Chạm Nghề · Điều khoản · Bảo mật</p>
+  </div>
+  <figure class="auth__photo">
+    <img src="assets/img/baed8c2c98.webp" alt="Dãy lò gốm đỏ hình vòm bên sông Cổ Chiên lúc chiều" width="1100" height="733" fetchpriority="high">
+    <figcaption class="auth__chip"><span class="i i-pin"></span>Dãy lò gốm ven sông Cổ Chiên</figcaption>
+  </figure>
+</main>

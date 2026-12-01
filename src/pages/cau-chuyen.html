@@ -1,0 +1,50 @@
+<!--meta
+title: Câu chuyện · Chạm Nghề
+description: Ghi chép từ những chuyến về làng, và chuyện của người giữ nghề ở các làng nghề miền Tây.
+nav: cau-chuyen
+-->
+<main id="main">
+  <section class="cc-title" aria-labelledby="cc-h1">
+    <div class="wrap" data-enter>
+      <nav class="crumbs" aria-label="Đường dẫn"><a href="index.html">Trang chủ</a><span aria-hidden="true">/</span><span aria-current="page">Câu chuyện</span></nav>
+      <h1 class="t-h1" id="cc-h1">Câu chuyện</h1>
+      <p class="t-body-lg c-muted">Ghi chép từ những chuyến về làng, và chuyện của người giữ nghề.</p>
+      <div class="chips cc-chips" role="group" aria-label="Lọc theo loại bài" data-cats>
+        <button class="chip" type="button" data-cat="" aria-pressed="true">Tất cả</button>
+        <button class="chip" type="button" data-cat="nguoi-giu-nghe" aria-pressed="false">Người giữ nghề</button>
+        <button class="chip" type="button" data-cat="ghi-chep" aria-pressed="false">Ghi chép chuyến đi</button>
+        <button class="chip" type="button" data-cat="tu-lieu" aria-pressed="false">Tư liệu nghề</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="cc-featured-wrap" data-featured-wrap>
+    <section class="cc-featured" aria-labelledby="cc-feat-title">
+      <div class="wrap cc-featured__in">
+        <a class="cc-featured__media media" href="bai-viet.html" tabindex="-1" aria-hidden="true">
+          <img src="assets/img/526f055a26.webp" alt="" width="1100" height="734" fetchpriority="high">
+        </a>
+        <div class="cc-featured__copy">
+          <p class="t-label-sm c-brand">Người giữ nghề</p>
+          <h2 class="t-h2" id="cc-feat-title"><a href="bai-viet.html">40 năm giữ lửa lò gốm ở Mang Thít</a></h2>
+          <p class="t-body-lg c-muted">Ông Tâm bắt đầu phụ lò năm 18 tuổi. Giờ lò của ông là một trong số ít lò còn đốt trấu theo kiểu cũ ở xã Mỹ An.</p>
+          <p class="t-body-sm c-muted">8 phút đọc · 12/11/2026</p>
+          <a class="link-arrow" href="bai-viet.html">Đọc bài<span class="i i-right"></span></a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="cc-grid" aria-labelledby="cc-grid-title">
+    <div class="wrap">
+      <h2 class="sr-only" id="cc-grid-title">Các bài viết</h2>
+      <p class="sr-only" aria-live="polite" data-live></p>
+      <div class="cc-cards" data-cards></div>
+      <div class="cc-empty" data-empty hidden>
+        <p class="t-label">Chưa có bài nào trong mục này</p>
+        <button class="btn btn-outline btn--44" type="button" data-cat-reset>Xem tất cả bài</button>
+      </div>
+      <button class="btn btn-outline cc-more" type="button" data-more hidden>Xem bài cũ hơn</button>
+    </div>
+  </section>
+</main>

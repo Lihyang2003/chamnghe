@@ -1,0 +1,33 @@
+<!--meta
+title: Đã lưu · Chạm Nghề
+description: Trải nghiệm, nghề, làng nghề và bài viết bạn đã lưu trên Chạm Nghề.
+nav:
+css: p-auth, p-account
+js: p-auth, p-account
+-->
+<main id="main" class="acct">
+  <div class="wrap acct__in">
+    <aside class="acct-side" data-acct-side aria-label="Tài khoản"></aside>
+    <div class="acct-main">
+      <h1 class="t-h1">Đã lưu</h1>
+      <div class="tabs" role="tablist" aria-label="Loại mục đã lưu" data-tabs>
+        <button class="tab" type="button" role="tab" id="tab-exp" aria-controls="panel-exp" aria-selected="true" data-tab="exp">Trải nghiệm (<span data-count="exp">0</span>)</button>
+        <button class="tab" type="button" role="tab" id="tab-craft" aria-controls="panel-craft" aria-selected="false" tabindex="-1" data-tab="craft">Nghề (<span data-count="craft">0</span>)</button>
+        <button class="tab" type="button" role="tab" id="tab-village" aria-controls="panel-village" aria-selected="false" tabindex="-1" data-tab="village">Làng nghề (<span data-count="village">0</span>)</button>
+        <button class="tab" type="button" role="tab" id="tab-story" aria-controls="panel-story" aria-selected="false" tabindex="-1" data-tab="story">Bài viết (<span data-count="story">0</span>)</button>
+        <span class="tabs__ink" aria-hidden="true"></span>
+      </div>
+      <section class="tab-panel" id="panel-exp" role="tabpanel" aria-labelledby="tab-exp" data-panel="exp"></section>
+      <section class="tab-panel" id="panel-craft" role="tabpanel" aria-labelledby="tab-craft" data-panel="craft" hidden></section>
+      <section class="tab-panel" id="panel-village" role="tabpanel" aria-labelledby="tab-village" data-panel="village" hidden></section>
+      <section class="tab-panel" id="panel-story" role="tabpanel" aria-labelledby="tab-story" data-panel="story" hidden></section>
+      <div class="share-box" data-share-box>
+        <div>
+          <h2>Đi cùng nhóm?</h2>
+          <p>Gửi danh sách này cho bạn bè để cả nhóm cùng chọn.</p>
+        </div>
+        <button class="btn btn-outline btn--44s" type="button" data-share-list>Chia sẻ danh sách</button>
+      </div>
+    </div>
+  </div>
+</main>

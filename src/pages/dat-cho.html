@@ -1,0 +1,85 @@
+<!--meta
+title: Xác nhận đặt chỗ · Chạm Nghề
+description: Kiểm tra buổi làm thử đã chọn, để lại thông tin liên hệ và chọn cách trả tiền.
+nav: trai-nghiem
+css: p-trai-nghiem-chi-tiet
+-->
+<main id="main" class="dc" data-dc>
+  <section class="wrap dc-title" aria-labelledby="dc-h1" data-enter>
+    <a class="dc-back" href="trai-nghiem-chi-tiet.html?id=gom-mang-thit" data-back><span class="i i-left"></span>Quay lại trải nghiệm</a>
+    <h1 class="t-h1" id="dc-h1">Xác nhận đặt chỗ</h1>
+  </section>
+
+  <div class="wrap dc-main">
+    <form class="dc-form" novalidate data-form aria-labelledby="dc-h1">
+      <section class="dc-sec" aria-labelledby="dc-s1">
+        <h2 class="t-h4" id="dc-s1">Buổi bạn chọn</h2>
+        <div class="dc-pick">
+          <div class="dc-row">
+            <div><p class="dc-row__label">Ngày giờ</p><p class="dc-row__value" data-v-when>Thứ Bảy, 5/12 · 7:30 – 9:30</p></div>
+            <button type="button" class="dc-change" data-edit="when" aria-expanded="false" aria-controls="dc-edit-when">Đổi</button>
+          </div>
+          <div class="dc-edit" id="dc-edit-when" data-panel="when"><div class="dc-edit__in" data-panel-body="when"></div></div>
+        </div>
+        <div class="dc-pick">
+          <div class="dc-row">
+            <div><p class="dc-row__label">Số người</p><p class="dc-row__value" data-v-guests>2 người</p></div>
+            <button type="button" class="dc-change" data-edit="guests" aria-expanded="false" aria-controls="dc-edit-guests">Đổi</button>
+          </div>
+          <div class="dc-edit" id="dc-edit-guests" data-panel="guests"><div class="dc-edit__in" data-panel-body="guests"></div></div>
+        </div>
+      </section>
+
+      <hr class="divider">
+
+      <section class="dc-sec dc-sec--contact" aria-labelledby="dc-s2">
+        <h2 class="t-h4" id="dc-s2">Thông tin liên hệ</h2>
+        <div class="field">
+          <label class="field__label" for="dc-name">Họ và tên</label>
+          <input class="input" id="dc-name" name="name" type="text" autocomplete="name" placeholder="Nguyễn Minh Anh" aria-describedby="dc-name-err" required>
+          <p class="field__error" id="dc-name-err">Bạn điền họ và tên giúp nhé.</p>
+        </div>
+        <div class="dc-2col">
+          <div class="field">
+            <label class="field__label" for="dc-phone">Số điện thoại (có Zalo)</label>
+            <input class="input" id="dc-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0901 234 567" aria-describedby="dc-phone-hint dc-phone-err" required>
+            <p class="field__hint" id="dc-phone-hint" data-phone-hint>Lò gọi số này nếu trời mưa hoặc cần đổi giờ.</p>
+            <p class="field__error" id="dc-phone-err">Số điện thoại cần 10 số, bắt đầu bằng 0.</p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="dc-email">Email</label>
+            <input class="input" id="dc-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="minhanh@email.com" aria-describedby="dc-email-hint dc-email-err" required>
+            <p class="field__hint" id="dc-email-hint">Mã đặt chỗ gửi về đây.</p>
+            <p class="field__error" id="dc-email-err">Email chưa đúng, bạn xem lại giúp nhé.</p>
+          </div>
+        </div>
+        <label class="dc-check"><input class="dc-box" type="checkbox" name="remind" checked><span>Nhắc lịch qua Zalo trước 1 ngày</span></label>
+      </section>
+
+      <hr class="divider">
+
+      <section class="dc-sec" aria-labelledby="dc-s3">
+        <h2 class="t-h4" id="dc-s3" data-note-title>Ghi chú cho ông Tâm</h2>
+        <div class="dc-note">
+          <textarea class="textarea" id="dc-note" name="note" rows="3" maxlength="300" aria-labelledby="dc-s3" placeholder="Không bắt buộc. Ví dụ: nhóm có một bạn 10 tuổi, cần chỗ gửi xe máy…"></textarea>
+          <span class="dc-note__count" data-note-count aria-hidden="true">0/300</span>
+        </div>
+      </section>
+
+      <hr class="divider" data-pay-divider>
+
+      <fieldset class="dc-sec dc-pay" data-pay>
+        <legend class="t-h4">Trả tiền thế nào</legend>
+        <label class="dc-opt"><input class="dc-radio" type="radio" name="pay" value="tai-cho" checked><span class="dc-opt__text"><b data-pay-title>Trả tại lò sau buổi làm</b><small data-pay-sub>Tiền mặt hoặc chuyển khoản cho ông Tâm khi xong buổi.</small></span></label>
+        <label class="dc-opt"><input class="dc-radio" type="radio" name="pay" value="chuyen-khoan"><span class="dc-opt__text"><b>Chuyển khoản trước</b><small>Giữ chỗ chắc hơn vào dịp lễ. Hoàn đủ nếu hủy trước 24 giờ.</small></span></label>
+      </fieldset>
+
+      <div class="dc-submit">
+        <button class="btn btn-primary btn--52" type="submit" data-submit data-login-title="Đăng nhập để giữ chỗ" data-login-submit="Đăng nhập và đặt chỗ">Xác nhận đặt chỗ</button>
+        <p class="dc-submit__note">Bấm xác nhận nghĩa là bạn đồng ý với <a href="chinh-sach-huy.html">cách hủy chỗ</a> của <span data-venue>lò ông Tâm</span>.</p>
+      </div>
+    </form>
+
+    <aside class="dc-sum" aria-labelledby="dc-sum-title" data-sum></aside>
+  </div>
+</main>

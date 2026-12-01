@@ -1,0 +1,51 @@
+<!--meta
+title: Làng nghề · Chạm Nghề
+description: 18 làng nghề ở Vĩnh Long, Đồng Tháp, Cần Thơ và An Giang. Mỗi làng có ghi cách đi từ TP.HCM và tháng nào đẹp nhất.
+nav: lang-nghe
+-->
+<main id="main">
+  <section class="ln-title" aria-labelledby="ln-h1">
+    <div class="wrap" data-enter>
+      <nav class="crumbs" aria-label="Đường dẫn"><a href="index.html">Trang chủ</a><span aria-hidden="true">/</span><span aria-current="page">Làng nghề</span></nav>
+      <h1 class="t-h1" id="ln-h1">Làng nghề</h1>
+      <p class="t-body-lg c-muted ln-title__lead">18 làng ở Vĩnh Long, Đồng Tháp, Cần Thơ và An Giang. Mỗi làng có ghi cách đi từ TP.HCM và tháng nào đẹp nhất.</p>
+    </div>
+  </section>
+
+  <div class="ln-filter">
+    <div class="wrap ln-filter__in">
+      <div class="ln-chips" role="group" aria-label="Lọc theo tỉnh" data-prov-chips>
+        <button class="chip ln-chip" type="button" data-prov="" aria-pressed="true">Cả 4 tỉnh</button>
+        <button class="chip ln-chip" type="button" data-prov="vinh-long" aria-pressed="false"><span>Vĩnh Long · <span data-count>6</span></span></button>
+        <button class="chip ln-chip" type="button" data-prov="dong-thap" aria-pressed="false"><span>Đồng Tháp · <span data-count>5</span></span></button>
+        <button class="chip ln-chip" type="button" data-prov="can-tho" aria-pressed="false"><span>Cần Thơ · <span data-count>4</span></span></button>
+        <button class="chip ln-chip" type="button" data-prov="an-giang" aria-pressed="false"><span>An Giang · <span data-count>3</span></span></button>
+      </div>
+      <div class="ln-tools">
+        <button class="chip ln-chip ln-chip--menu" type="button" data-popover="ln-month" aria-haspopup="menu" aria-expanded="false" aria-pressed="false" data-month-btn><span data-month-label>Đẹp vào tháng 12</span><span class="i i-down"></span></button>
+        <a class="chip ln-chip" href="ban-do.html" data-map-link><span class="i i-map"></span>Xem trên bản đồ</a>
+      </div>
+    </div>
+  </div>
+  <div class="popover ln-month-menu" data-popover-panel="ln-month" role="menu" aria-label="Chọn tháng muốn đi" hidden>
+    <div class="ln-month-menu__grid" data-month-menu></div>
+    <button class="menu-item ln-month-menu__clear" type="button" role="menuitem" data-month="" hidden><span class="i i-x"></span>Bỏ lọc theo tháng</button>
+  </div>
+
+  <section class="ln-grid" aria-label="Danh sách làng nghề">
+    <div class="wrap">
+      <div class="ln-status">
+        <p class="t-label-sm c-muted" aria-live="polite" data-result-count>Đang xem 18 làng</p>
+        <button class="ln-reset link" type="button" data-reset hidden>Xoá bộ lọc</button>
+      </div>
+      <div class="ln-cards" data-cards></div>
+      <div class="ln-empty" data-empty hidden>
+        <span class="ln-empty__icon"><span class="i i-map"></span></span>
+        <h2 class="t-h5">Chưa có làng nào khớp bộ lọc này</h2>
+        <p class="c-muted">Thử chọn tỉnh khác hoặc bỏ lọc theo tháng.</p>
+        <button class="btn btn-outline btn--44" type="button" data-reset>Xem cả 18 làng</button>
+      </div>
+      <button class="btn btn-outline ln-more" type="button" data-more hidden><span>Xem thêm <span data-more-n>12</span> làng</span></button>
+    </div>
+  </section>
+</main>

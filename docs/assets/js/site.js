@@ -76,6 +76,12 @@
       if (opts.action.href) a.href = opts.action.href; else { a.type = 'button'; a.addEventListener('click', () => { opts.action.onClick && opts.action.onClick(); close(); }); }
       el.appendChild(a);
     }
+    const x = d.createElement('button');
+    x.type = 'button'; x.className = 'toast__x';
+    x.setAttribute('aria-label', 'Đóng thông báo');
+    x.innerHTML = '<span class="i i-x"></span>';
+    x.addEventListener('click', () => close());
+    el.appendChild(x);
     box.appendChild(el);
     while (box.children.length > 3) box.firstElementChild.remove();
     let t = setTimeout(close, opts.timeout || 3600);
@@ -227,6 +233,7 @@
         '</div></article>';
     },
     craftCard(c) {
+      if (DATA.renderCraft) return DATA.renderCraft(c);
       return '<article class="card-craft">' +
         '<div class="media">' +
           '<img src="' + c.img + '" alt="' + escapeHtml(c.alt || c.name) + '" loading="lazy" width="842" height="600">' +
@@ -234,7 +241,7 @@
           '<button class="media__tr save-btn" type="button" data-save="craft:' + c.id + '" data-save-label="' + escapeHtml(c.name) + '" aria-pressed="false"><span class="i i-heart"></span></button>' +
         '</div>' +
         '<div class="card-exp__body">' +
-          '<h3 class="card-craft__name"><a class="card-craft__link" href="' + (c.href || 'nghe-gom-do.html?id=' + c.id) + '">' + escapeHtml(c.name) + '</a></h3>' +
+          '<h3 class="card-craft__name"><a class="card-craft__link" href="' + (c.href || 'trai-nghiem.html?nghe=' + c.id) + '">' + escapeHtml(c.name) + '</a></h3>' +
           '<p class="card-craft__meta"><span><span class="i i-pin"></span>' + escapeHtml(c.province) + '</span><span><span class="i i-clock"></span>' + escapeHtml(c.duration) + '</span></p>' +
           '<div class="card-craft__foot"><span class="price"><b>Từ ' + money(c.priceFrom) + '</b><small>/người</small></span>' +
           (c.rating ? '<span class="rating"><span class="i i-star"></span>' + escapeHtml(c.rating) + '</span>' : '') + '</div>' +

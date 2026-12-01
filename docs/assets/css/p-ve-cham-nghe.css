@@ -1,0 +1,9 @@
+/* 7.1 Về Chạm Nghề (Figma 375:4324). Phần chung ở pg-info.css */
+.about-why { display: flex; align-items: flex-start; gap: 72px; }
+.about-why h2 { flex: none; width: 360px; }
+.about-why__text { flex: 1 1 0; min-width: 0; display: grid; gap: 16px; }
+
+@media (max-width: 900px) {
+  .about-why { flex-direction: column; gap: 20px; }
+  .about-why h2 { width: auto; }
+}

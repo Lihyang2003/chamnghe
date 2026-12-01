@@ -1,0 +1,63 @@
+<!--meta
+title: Sổ nghề · Chạm Nghề
+description: Những nghề bạn đã làm thử, kèm ảnh thành phẩm và ghi chú.
+nav:
+css: p-auth, p-account
+js: p-auth, p-account
+-->
+<main id="main" class="acct">
+  <div class="wrap acct__in">
+    <aside class="acct-side" data-acct-side aria-label="Tài khoản"></aside>
+    <div class="acct-main">
+      <header class="acct-head">
+        <h1 class="t-h1">Sổ nghề</h1>
+        <p>Những nghề bạn đã làm thử. Thêm ảnh thành phẩm để nhớ lại, hoặc gửi cho bạn bè xem.</p>
+      </header>
+      <div class="jn-bar">
+        <p class="jn-sum" data-jn-sum aria-live="polite">Đã thử 3 nghề ở 2 tỉnh</p>
+        <div class="jn-filter chips" role="group" aria-label="Lọc theo tỉnh" data-jn-filter hidden></div>
+      </div>
+      <div class="jn-grid" data-jn-grid></div>
+    </div>
+  </div>
+
+  <div class="ov" data-overlay="jn-add" hidden role="dialog" aria-modal="true" aria-labelledby="jn-add-title">
+    <div class="ov__scrim"></div>
+    <form class="dialog confirm" style="--w: 520px" data-jn-form novalidate>
+      <div class="avd__head">
+        <h2 class="confirm__title" id="jn-add-title">Thêm nghề đã làm</h2>
+        <button class="avd__close" type="button" data-close aria-label="Đóng"><span class="i i-x"></span></button>
+      </div>
+      <div class="jn-form">
+        <div class="pf-row">
+          <div class="field">
+            <label class="field__label" for="jn-craft">Nghề</label>
+            <select class="inp inp--48" id="jn-craft" name="craft" required aria-describedby="jn-craft-err"></select>
+            <p class="ferr" id="jn-craft-err" aria-live="polite"><span><span class="i i-alert"></span><span data-msg></span></span></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="jn-date">Ngày làm</label>
+            <input class="inp inp--48" id="jn-date" name="date" type="date" required aria-describedby="jn-date-err">
+            <p class="ferr" id="jn-date-err" aria-live="polite"><span><span class="i i-alert"></span><span data-msg></span></span></p>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field__label" for="jn-place">Làm ở đâu</label>
+          <input class="inp inp--48" id="jn-place" name="place" type="text" placeholder="Lò ông Tâm, Vĩnh Long" autocomplete="off">
+        </div>
+        <div class="field">
+          <label class="field__label" for="jn-note">Ghi chú</label>
+          <textarea class="inp" id="jn-note" name="note" rows="3" placeholder="Bạn làm được gì, nhớ nhất điều gì…"></textarea>
+        </div>
+        <div class="jn-photo-pick">
+          <img src="assets/img/97241d1d18.webp" alt="" width="64" height="64" data-jn-preview hidden>
+          <label class="btn btn-line btn--44s avd__pick"><span class="i i-camera"></span><span data-jn-pick-label>Chọn ảnh thành phẩm</span><input class="sr-only" type="file" accept="image/*" data-jn-file></label>
+        </div>
+      </div>
+      <div class="confirm__actions">
+        <button class="btn btn-line" type="button" data-close>Hủy</button>
+        <button class="btn btn-primary" type="submit">Thêm vào Sổ nghề</button>
+      </div>
+    </form>
+  </div>
+</main>

@@ -1,0 +1,12 @@
+/* 7.4 Chính sách hủy, hoàn tiền và điều khoản (Figma 376:4715). Phần chung ở pg-info.css */
+.policy__main { max-width: 760px; }
+.policy-sec { display: grid; gap: 20px; }
+.no-js .policy-sec + .policy-sec { margin-top: 64px; }
+.policy__date { font-size: 14px; line-height: 20px; color: var(--text-muted); }
+.policy__item { display: grid; gap: 8px; padding-top: 8px; }
+.policy__item p { font-size: 18px; line-height: 28px; }
+
+@media (max-width: 640px) {
+  .policy-sec { gap: 16px; }
+  .policy__item p { font-size: 16px; line-height: 26px; }
+}

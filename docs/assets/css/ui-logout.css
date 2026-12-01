@@ -1,0 +1,18 @@
+/* Chạm Nghề · Hộp xác nhận (Figma 377:5650 Đăng xuất; các hộp xác nhận khác của tài khoản dùng chung khung này)
+   Khung: p28, gap16, bo 24, bóng Elevation/2; tiêu đề H4; nút 48 căn phải. */
+.dialog.confirm { padding: 28px; display: grid; gap: 16px; box-shadow: var(--shadow-md); }
+.confirm__title { font: 600 24px/32px var(--font-display); font-variation-settings: "opsz" 14; letter-spacing: -0.005em; padding-right: 8px; }
+.confirm__text { color: var(--text-muted); }
+.confirm__text b { color: var(--text-primary); font-weight: 600; }
+.confirm__actions { display: flex; justify-content: flex-end; gap: 12px; padding-top: 8px; flex-wrap: wrap; }
+.confirm__actions .btn { --h: 48px; padding: 0 20px; }
+.confirm__actions .btn-primary, .confirm__actions .btn-danger { padding: 0 24px; }
+.confirm .btn-line { border: 1px solid var(--border-muted); background: var(--bg-surface); color: var(--text-primary); }
+.confirm .btn-line:hover { border-color: var(--border-strong); background: var(--bg-page); }
+.confirm .btn-danger { background: var(--status-error); color: #fff; }
+.confirm .btn-danger:hover { background: #b92f22; }
+.confirm .btn-line.is-loading::after { border-color: rgba(28, 25, 22, 0.2); border-top-color: var(--text-primary); }
+@media (max-width: 640px) {
+  .confirm__actions { flex-direction: column-reverse; }
+  .confirm__actions .btn { width: 100%; }
+}

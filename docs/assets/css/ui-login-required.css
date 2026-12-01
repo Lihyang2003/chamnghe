@@ -1,0 +1,19 @@
+/* Hộp thoại Đăng nhập để tiếp tục (Figma 377:5585) */
+.lr-dlg { --w: 480px; display: grid; gap: 16px; padding: 28px; }
+.lr-reason { color: var(--text-muted); }
+.lr-social { --h: 48px; width: 100%; border: 1px solid var(--border-muted); color: var(--text-primary); background: var(--bg-surface); }
+.lr-social:hover { border-color: var(--border-strong); background: var(--bg-page); }
+.lr-social.is-loading::after { border-color: rgba(28, 25, 22, .2); border-top-color: var(--text-primary); }
+.lr-form { display: grid; gap: 16px; }
+.lr-form .input { border-color: var(--border-muted); }
+.lr-pass { position: relative; }
+.lr-pass .input { padding-right: 64px; }
+.lr-pass__toggle { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); height: 40px; padding: 0 10px; border-radius: 8px; font: 500 14px/20px var(--font-body); color: var(--text-muted); transition: color var(--dur) var(--ease), background-color var(--dur) var(--ease); }
+.lr-pass__toggle:hover { color: var(--text-primary); background: var(--bg-tint); }
+.lr-form .btn-primary { --h: 48px; }
+.lr-foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; font-size: 14px; line-height: 20px; color: var(--text-muted); }
+.lr-foot a { font-weight: 600; color: var(--text-brand); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: text-decoration-color var(--dur) var(--ease), color var(--dur) var(--ease); }
+.lr-foot a:hover { color: var(--bg-brand-hover); text-decoration-color: currentColor; }
+@media (max-width: 640px) {
+  .ov .lr-dlg { padding: 24px 20px calc(24px + env(safe-area-inset-bottom)); gap: 14px; }
+}

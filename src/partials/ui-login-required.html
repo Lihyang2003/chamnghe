@@ -1,0 +1,30 @@
+<div class="ov" data-overlay="login-required" hidden role="dialog" aria-modal="true" aria-labelledby="lr-title" aria-describedby="lr-reason">
+  <div class="ov__scrim"></div>
+  <div class="dialog lr-dlg">
+    <div class="dlg-head">
+      <h2 class="t-h4" id="lr-title" data-lr-title>Đăng nhập để tiếp tục</h2>
+      <button class="dlg-close" type="button" data-close aria-label="Đóng"><span class="i i-x"></span></button>
+    </div>
+    <p class="lr-reason" id="lr-reason" data-login-reason>Đăng nhập để lưu nơi bạn thích, giữ chỗ và xem lại chuyến đi trên mọi thiết bị.</p>
+    <button class="btn lr-social" type="button" data-lr-provider="google">Tiếp tục với Google</button>
+    <button class="btn lr-social" type="button" data-lr-provider="zalo"><span class="i i-zalo"></span>Tiếp tục với Zalo</button>
+    <form class="lr-form" action="dang-nhap.html" method="get" novalidate data-lr-form>
+      <input type="hidden" name="next" value="" data-lr-next>
+      <div class="field">
+        <label class="field__label" for="lr-email">Email</label>
+        <input class="input" id="lr-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="minhanh@email.com" aria-describedby="lr-email-err">
+        <p class="field__error" id="lr-email-err">Email chưa đúng, bạn xem lại giúp nhé.</p>
+      </div>
+      <div class="field">
+        <label class="field__label" for="lr-pass">Mật khẩu</label>
+        <div class="lr-pass">
+          <input class="input" id="lr-pass" name="password" type="password" autocomplete="current-password" placeholder="••••••••" aria-describedby="lr-pass-err">
+          <button class="lr-pass__toggle" type="button" data-lr-show aria-pressed="false" aria-controls="lr-pass">Hiện</button>
+        </div>
+        <p class="field__error" id="lr-pass-err">Mật khẩu cần ít nhất 6 ký tự.</p>
+      </div>
+      <button class="btn btn-primary btn--block" type="submit" data-lr-submit>Đăng nhập</button>
+    </form>
+    <p class="lr-foot">Chưa có tài khoản? <a href="dang-ky.html" data-lr-signup>Tạo tài khoản</a></p>
+  </div>
+</div>

@@ -1,0 +1,95 @@
+/* Trang 2 · Nghề thủ công (Figma 370:1973). Trang 2.1 (nhom-nghe) nạp thêm file này qua meta css: tiêu đề, thanh lọc, công tắc, trạng thái trống. */
+
+/* ---------- Tiêu đề trang ---------- */
+.ct-title { padding: 32px 0 24px; }
+.ct-title__in { display: grid; gap: 10px; justify-items: start; }
+.ct-title__lead { max-width: 820px; }
+.ct-title .crumbs a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Thanh lọc (dính dưới header khi cuộn) ---------- */
+.ct-filter { position: sticky; top: var(--header-h); z-index: 30; background: var(--bg-surface); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); transition: box-shadow var(--dur) var(--ease); }
+.ct-filter.is-stuck { box-shadow: 0 8px 24px rgba(28, 25, 22, 0.07); }
+.ct-filter__in { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 16px; }
+.ct-filter__scroll { min-width: 0; overflow-x: auto; scrollbar-width: none; margin-block: -4px; padding-block: 4px; }
+.ct-filter__scroll::-webkit-scrollbar { display: none; }
+.ct-filter__chips { flex-wrap: nowrap; }
+.ct-filter__right { display: flex; align-items: center; gap: 16px; flex: none; }
+.ct-filter .chip { height: 40px; }
+.ct-filter .chip:active { transform: scale(0.97); }
+.ct-filter .chip { transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease), transform 120ms var(--ease), opacity var(--dur) var(--ease); }
+.chip.is-zero:not([aria-pressed="true"]) { color: var(--text-subtle); }
+.chip[disabled] { opacity: 0.45; pointer-events: none; }
+.chip--drop { gap: 6px; padding: 0 12px 0 16px; }
+.chip--drop .i { --s: 16px; transition: transform var(--dur) var(--ease); }
+.chip--drop[aria-expanded="true"] { border-color: var(--border-strong); }
+.chip--drop[aria-expanded="true"] .i { transform: rotate(180deg); }
+.chip--drop.is-set { background: var(--bg-inverse); border-color: var(--bg-inverse); color: var(--text-on-dark); }
+
+/* Công tắc "Chỉ nghề có nơi làm thử" */
+.ct-switch { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font: 500 14px/20px var(--font-body); white-space: nowrap; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+.ct-switch input { position: absolute; left: 0; top: 50%; width: 40px; height: 24px; margin: -12px 0 0; opacity: 0; cursor: pointer; }
+.ct-switch__track { position: relative; flex: none; width: 40px; height: 24px; border-radius: 12px; background: var(--neutral-300); transition: background-color 220ms var(--ease); }
+.ct-switch__track::after { content: ""; position: absolute; left: 2px; top: 2px; width: 20px; height: 20px; border-radius: 50%; background: var(--bg-surface); box-shadow: 0 1px 3px rgba(28, 25, 22, 0.2); transition: transform 280ms var(--ease-out), width 160ms var(--ease); }
+.ct-switch:hover .ct-switch__track { background: var(--neutral-400); }
+.ct-switch input:checked + .ct-switch__track { background: var(--bg-brand); }
+.ct-switch:hover input:checked + .ct-switch__track { background: var(--bg-brand-hover); }
+.ct-switch input:checked + .ct-switch__track::after { transform: translateX(16px); }
+.ct-switch:active .ct-switch__track::after { width: 24px; }
+.ct-switch:active input:checked + .ct-switch__track::after { transform: translateX(12px); }
+.ct-switch input:focus-visible + .ct-switch__track { outline: 2px solid var(--orange-600); outline-offset: 3px; }
+
+/* Menu thả xuống (tỉnh, sắp xếp) */
+.ct-pop { min-width: 248px; }
+.ct-pop .menu-item { justify-content: space-between; }
+.ct-pop .menu-item small { font-size: 13px; color: var(--text-subtle); margin-left: auto; }
+.ct-pop .menu-item .i { --s: 18px; color: var(--text-brand); opacity: 0; transform: scale(0.6); transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease-out); }
+.ct-pop .menu-item[aria-selected="true"] { font-weight: 600; }
+.ct-pop .menu-item[aria-selected="true"] .i { opacity: 1; transform: none; }
+.ct-pop .menu-item[disabled] { opacity: 0.4; pointer-events: none; }
+
+/* ---------- Dòng kết quả + trống ---------- */
+.ct-result { display: flex; align-items: center; gap: 16px; padding-top: 24px; font-size: 14px; line-height: 20px; color: var(--text-muted); animation: ct-in 320ms var(--ease-out); }
+.ct-result b { color: var(--text-primary); font-weight: 600; }
+.ct-empty { display: grid; justify-items: center; gap: 10px; margin: 56px 0 96px; padding: 56px 24px; border-radius: 20px; background: var(--bg-page); text-align: center; animation: ct-in 360ms var(--ease-out); }
+.ct-empty__icon { display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 6px; border-radius: 50%; background: var(--bg-surface); color: var(--text-brand); }
+.ct-empty__icon .i { --s: 24px; }
+.ct-empty .btn { margin-top: 10px; }
+@keyframes ct-in { from { opacity: 0; transform: translateY(8px); } }
+
+/* ---------- Nhóm nghề ---------- */
+.ct-groups { padding: 16px 0 56px; transition: opacity 180ms var(--ease), transform 240ms var(--ease); }
+.ct-groups.is-swapping { opacity: 0; transform: translateY(8px); }
+.ct-groups:empty { padding: 0; }
+.ct-group { padding: 40px 0; }
+.ct-group .section-head { margin-bottom: 24px; }
+.ct-group__grid { row-gap: 40px; }
+.is-anim .card-craft { animation: ct-card 420ms var(--ease-out) both; animation-delay: calc(var(--n, 0) * 45ms); }
+@keyframes ct-card { from { opacity: 0; transform: translateY(10px); } }
+.card-craft .badge--visit .i, .card-craft .badge--free .i { color: var(--text-subtle); }
+
+/* Ảnh thẻ: hover phóng nhẹ ảnh (thẻ là article có link phủ kín) */
+.card-craft:hover .media > img { transform: scale(1.03); }
+.card-craft__link:focus-visible { outline: none; }
+.card-craft:has(.card-craft__link:focus-visible) .media { outline: 2px solid var(--orange-600); outline-offset: 3px; }
+
+@media (pointer: coarse) {
+  .ct-filter .chip { height: 44px; }
+}
+@media (max-width: 1000px) {
+  .ct-filter__in { flex-wrap: wrap; row-gap: 8px; padding-block: 12px; }
+  .ct-filter__scroll { flex: 1 0 100%; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); }
+  .ct-filter__right { flex: 1 1 100%; min-width: 0; flex-wrap: wrap; justify-content: space-between; row-gap: 0; }
+}
+@media (max-width: 360px) {
+  .ct-switch { white-space: normal; }
+}
+@media (max-width: 640px) {
+  .ct-title { padding: 20px 0 20px; }
+  .ct-filter { position: static; }
+  .ct-groups { padding: 8px 0 40px; }
+  .ct-group { padding: 28px 0; }
+  .ct-group .section-head { gap: 8px; margin-bottom: 16px; }
+  .ct-group .card-craft .media { height: 240px; }
+  .ct-result { padding-top: 16px; }
+  .ct-empty { margin: 32px 0 56px; padding: 40px 20px; }
+}

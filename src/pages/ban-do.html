@@ -1,0 +1,54 @@
+<!--meta
+title: Bản đồ làng nghề · Chạm Nghề
+description: Bản đồ 18 làng nghề ở Vĩnh Long, Đồng Tháp, Cần Thơ và An Giang. Lọc theo tỉnh, theo nghề, xem nơi còn chỗ cuối tuần.
+nav: ban-do
+body: page-map
+-->
+<main id="main" class="mp">
+  <aside class="mp-panel" aria-labelledby="mp-h1" data-sheet>
+    <button class="mp-handle" type="button" aria-expanded="false" aria-controls="mp-list" data-sheet-toggle>
+      <span class="mp-handle__bar" aria-hidden="true"></span><span class="sr-only" data-sheet-label>Mở rộng danh sách làng</span>
+    </button>
+    <div class="mp-panel__head">
+      <h1 class="t-h3" id="mp-h1">Bản đồ làng nghề</h1>
+      <p class="mp-count t-label-sm c-muted" aria-live="polite" data-count>18 làng · 48 nơi nhận khách</p>
+    </div>
+    <div class="mp-panel__tools">
+      <label class="mp-search">
+        <span class="i i-search" aria-hidden="true"></span>
+        <input type="search" class="mp-search__input" placeholder="Tìm làng, nghề hoặc địa chỉ" aria-label="Tìm làng, nghề hoặc địa chỉ" autocomplete="off" enterkeyhint="search" data-q>
+        <button class="mp-search__clear" type="button" aria-label="Xoá từ khoá" data-q-clear hidden><span class="i i-x"></span></button>
+      </label>
+      <div class="mp-chips" role="group" aria-label="Lọc làng nghề">
+        <button class="chip mp-chip mp-chip--prov" type="button" data-popover="mp-prov" aria-haspopup="menu" aria-expanded="false"><span data-prov-label>Cả 4 tỉnh</span><span class="i i-down"></span></button>
+        <button class="chip mp-chip" type="button" data-cat="gom" aria-pressed="false">Gốm</button>
+        <button class="chip mp-chip" type="button" data-cat="chieu" aria-pressed="false">Chiếu, lác</button>
+        <button class="chip mp-chip" type="button" data-cat="banh-keo" aria-pressed="false">Bánh kẹo</button>
+        <button class="chip mp-chip" type="button" data-cat="hoa" aria-pressed="false">Làng hoa</button>
+        <button class="chip mp-chip" type="button" data-weekend aria-pressed="false">Còn chỗ cuối tuần</button>
+      </div>
+    </div>
+    <ul class="mp-list" id="mp-list" aria-label="Danh sách làng" data-list></ul>
+    <div class="mp-empty" data-empty hidden>
+      <p class="t-label">Không có làng nào khớp</p>
+      <p class="t-body-sm c-muted">Thử từ khoá khác hoặc bỏ bớt bộ lọc.</p>
+      <button class="btn btn-outline btn--40" type="button" data-reset>Xoá bộ lọc</button>
+    </div>
+  </aside>
+  <div class="popover mp-prov-menu" data-popover-panel="mp-prov" role="menu" aria-label="Chọn tỉnh" hidden data-prov-menu></div>
+
+  <section class="mp-map" aria-label="Bản đồ minh hoạ các làng nghề miền Tây" data-map>
+    <div class="mp-viewport" data-viewport>
+      <div class="mp-stage" data-stage>
+        <img src="assets/img/b5d6ff5f6e.webp" alt="" width="1536" height="1024" draggable="false" fetchpriority="high">
+        <div class="mp-pins" data-pins></div>
+      </div>
+    </div>
+    <div class="mp-card" data-card role="region" aria-live="polite" aria-label="Làng đang chọn" hidden></div>
+    <div class="mp-zoom" role="group" aria-label="Phóng to, thu nhỏ bản đồ">
+      <button type="button" data-zoom="in" aria-label="Phóng to"><span class="i i-plus"></span></button>
+      <button type="button" data-zoom="out" aria-label="Thu nhỏ"><span class="i i-minus"></span></button>
+    </div>
+    <button class="chip mp-locate" type="button" data-locate><span class="i i-aim"></span>Vị trí của tôi</button>
+  </section>
+</main>

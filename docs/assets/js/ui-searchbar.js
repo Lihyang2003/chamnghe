@@ -46,7 +46,7 @@
         return '<p class="sb-panel__title">Bạn muốn thử nghề gì?</p><input class="sb-input" type="search" placeholder="Gõ tên nghề, ví dụ: gốm" aria-label="Lọc theo tên nghề" data-sb-filter>' +
           '<div class="sb-options" role="listbox" aria-label="Nghề">' +
           '<button type="button" class="sb-opt" role="option" data-v="" aria-selected="' + (!state.nghe) + '"><span class="sb-opt__ico"><span class="i i-search"></span></span><span><b>Nghề nào cũng được</b><small>Xem mọi buổi còn chỗ</small></span><span class="i i-check sb-opt__tick"></span></button>' +
-          (D.crafts || []).map(c => '<button type="button" class="sb-opt" role="option" data-v="' + c.id + '" data-q="' + escapeHtml((c.name + ' ' + c.short + ' ' + c.province).toLowerCase()) + '" aria-selected="' + (state.nghe === c.id) + '"><img src="' + c.thumb + '" alt="" width="40" height="40"><span><b>' + escapeHtml(c.name) + '</b><small>' + escapeHtml(c.province + ' · ' + c.duration) + '</small></span><span class="i i-check sb-opt__tick"></span></button>').join('') +
+          (D.crafts || []).filter(c => c.canTry !== false).map(c => '<button type="button" class="sb-opt" role="option" data-v="' + c.id + '" data-q="' + escapeHtml((c.name + ' ' + c.short + ' ' + c.province).toLowerCase()) + '" aria-selected="' + (state.nghe === c.id) + '"><img src="' + c.thumb + '" alt="" width="40" height="40"><span><b>' + escapeHtml(c.name) + '</b><small>' + escapeHtml(c.province + ' · ' + c.duration) + '</small></span><span class="i i-check sb-opt__tick"></span></button>').join('') +
           '</div><p class="sb-empty" hidden>Chưa có nghề này. Thử "gốm", "chiếu" hoặc "bánh".</p>';
       }
       if (k === 'tinh') {

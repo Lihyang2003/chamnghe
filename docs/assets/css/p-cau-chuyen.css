@@ -1,0 +1,68 @@
+/* Trang 5 · Câu chuyện (Figma 372:3295). Thẻ .card-story dùng lại ở bai-viet và nguoi-giu-nghe (meta css: p-cau-chuyen). */
+
+/* ---------- Thẻ bài viết (Figma Story card 426:6844: hover tiêu đề cam, ảnh nổi) ---------- */
+.card-story { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-width: 0; }
+.card-story__media { position: relative; width: 100%; height: 260px; border-radius: var(--radius-card); overflow: hidden; background: var(--bg-tint); isolation: isolate; transition: transform 300ms var(--ease-out), box-shadow 300ms var(--ease); }
+.card-story__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease-out); }
+.card-story:hover .card-story__media { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(28, 25, 22, 0.14); }
+.card-story:hover .card-story__media img { transform: scale(1.04); }
+.card-story__cat { font: 500 14px/20px var(--font-body); color: var(--text-brand); }
+.card-story__title { font: 600 20px/28px var(--font-display); font-variation-settings: "opsz" 14; transition: color var(--dur) var(--ease); }
+.card-story__title a::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: var(--radius-card); }
+.card-story__title a:focus-visible { outline: none; }
+.card-story__title a:focus-visible::after { outline: 2px solid var(--orange-600); outline-offset: 4px; }
+.card-story:hover .card-story__title, .card-story:focus-within .card-story__title { color: var(--text-brand); }
+.card-story__meta { font-size: 14px; line-height: 20px; color: var(--text-muted); }
+.card-story.is-new { animation: cc-in 420ms var(--ease-out) both; animation-delay: calc(var(--n, 0) * 60ms); }
+@keyframes cc-in { from { opacity: 0; transform: translateY(10px); } }
+
+/* ---------- Tiêu đề ---------- */
+.cc-title { padding: 32px 0 24px; }
+.cc-title .wrap { display: grid; gap: 10px; justify-items: start; }
+.cc-chips { padding-top: 0; }
+.cc-chips .chip:active { transform: scale(0.97); }
+.cc-chips .chip { transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease), transform 120ms var(--ease); }
+
+/* ---------- Bài nổi bật ---------- */
+.cc-featured-wrap { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 420ms var(--ease-out), opacity 300ms var(--ease); }
+.cc-featured-wrap.is-collapsed { grid-template-rows: 0fr; opacity: 0; }
+.cc-featured-wrap > * { min-height: 0; overflow: hidden; }
+.cc-featured { padding: 24px 0 64px; }
+.cc-featured__in { display: flex; align-items: center; gap: 56px; }
+.cc-featured__media { flex: none; width: 760px; height: 460px; border-radius: 20px; }
+.cc-featured__media > img { transition: transform 700ms var(--ease-out); }
+.cc-featured:hover .cc-featured__media > img { transform: scale(1.03); }
+.cc-featured__copy { flex: 1 1 0; min-width: 0; display: grid; gap: 16px; justify-items: start; }
+.cc-featured__copy h2 a { transition: color var(--dur) var(--ease); }
+.cc-featured__copy h2 a:hover { color: var(--text-brand); }
+
+/* ---------- Lưới ---------- */
+.cc-grid { background: var(--bg-page); padding: 64px 0 88px; }
+.cc-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 24px; transition: opacity 180ms var(--ease), transform 220ms var(--ease); }
+.cc-cards.is-swapping { opacity: 0; transform: translateY(6px); }
+.cc-more { margin-top: 32px; }
+.cc-empty { display: grid; justify-items: start; gap: 12px; padding: 32px; border-radius: var(--radius-card); background: var(--bg-surface); }
+
+@media (max-width: 1200px) {
+  .cc-featured__media { width: 56%; }
+  .cc-featured__in { gap: 40px; }
+}
+@media (max-width: 1100px) {
+  .cc-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .cc-featured__in { flex-direction: column; align-items: stretch; gap: 24px; }
+  .cc-featured__media { width: 100%; height: 380px; }
+  .cc-chips { flex-wrap: nowrap; overflow-x: auto; width: calc(100% + 2 * var(--pad)); margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); scrollbar-width: none; }
+  .cc-chips::-webkit-scrollbar { display: none; }
+  .cc-chips .chip { flex: none; }
+}
+@media (max-width: 640px) {
+  .cc-cards { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .card-story__media { height: 220px; }
+  .cc-featured { padding: 16px 0 48px; }
+  .cc-featured__media { height: 260px; }
+  .cc-grid { padding: 48px 0 64px; }
+  .cc-more { width: 100%; }
+}
+@media (pointer: coarse) { .cc-chips .chip { height: 44px; } }

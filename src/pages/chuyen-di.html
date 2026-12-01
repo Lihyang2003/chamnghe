@@ -1,0 +1,76 @@
+<!--meta
+title: Chuyến đi của tôi · Chạm Nghề
+description: Các buổi làm thử bạn đã đặt trên Chạm Nghề: sắp tới, đã đi và đã hủy.
+nav:
+css: p-auth, p-account
+js: p-auth, p-account
+-->
+<main id="main" class="acct">
+  <div class="wrap acct__in">
+    <aside class="acct-side" data-acct-side aria-label="Tài khoản"></aside>
+    <div class="acct-main">
+      <h1 class="t-h1">Chuyến đi của tôi</h1>
+      <div class="tabs" role="tablist" aria-label="Lọc chuyến đi" data-tabs>
+        <button class="tab" type="button" role="tab" id="tab-up" aria-controls="panel-up" aria-selected="true" data-tab="up">Sắp tới (<span data-count="up">0</span>)</button>
+        <button class="tab" type="button" role="tab" id="tab-past" aria-controls="panel-past" aria-selected="false" tabindex="-1" data-tab="past">Đã đi (<span data-count="past">0</span>)</button>
+        <button class="tab" type="button" role="tab" id="tab-cancel" aria-controls="panel-cancel" aria-selected="false" tabindex="-1" data-tab="cancel">Đã hủy (<span data-count="cancel">0</span>)</button>
+        <span class="tabs__ink" aria-hidden="true"></span>
+      </div>
+      <section class="tab-panel" id="panel-up" role="tabpanel" aria-labelledby="tab-up" data-panel="up"></section>
+      <section class="tab-panel" id="panel-past" role="tabpanel" aria-labelledby="tab-past" data-panel="past" hidden></section>
+      <section class="tab-panel" id="panel-cancel" role="tabpanel" aria-labelledby="tab-cancel" data-panel="cancel" hidden></section>
+    </div>
+  </div>
+
+  <div class="ov" data-overlay="cancel-trip" hidden role="dialog" aria-modal="true" aria-labelledby="ct-title" aria-describedby="ct-text">
+    <div class="ov__scrim"></div>
+    <div class="dialog confirm" style="--w: 460px">
+      <h2 class="confirm__title" id="ct-title">Hủy chỗ này?</h2>
+      <p class="confirm__text" id="ct-text" data-ct-text></p>
+      <p class="dlg-link"><a class="tlink" href="chinh-sach-huy.html">Xem chính sách hủy</a></p>
+      <div class="confirm__actions">
+        <button class="btn btn-line" type="button" data-close data-autofocus>Giữ chỗ</button>
+        <button class="btn btn-danger" type="button" data-ct-go>Hủy chỗ</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="ov" data-overlay="reschedule" hidden role="dialog" aria-modal="true" aria-labelledby="rs-title">
+    <div class="ov__scrim"></div>
+    <div class="dialog confirm" style="--w: 480px">
+      <h2 class="confirm__title" id="rs-title">Đổi giờ</h2>
+      <p class="confirm__text" data-rs-text></p>
+      <div class="slots" role="radiogroup" aria-labelledby="rs-title" data-rs-slots></div>
+      <div class="confirm__actions">
+        <button class="btn btn-line" type="button" data-close>Để sau</button>
+        <button class="btn btn-primary" type="button" data-rs-go disabled>Đổi sang giờ này</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="ov" data-overlay="review" hidden role="dialog" aria-modal="true" aria-labelledby="rv-title">
+    <div class="ov__scrim"></div>
+    <form class="dialog confirm" style="--w: 480px" data-rv-form novalidate>
+      <h2 class="confirm__title" id="rv-title">Viết đánh giá</h2>
+      <p class="confirm__text" data-rv-text></p>
+      <div class="dlg-field">
+        <span class="dlg-label" id="rv-stars-label">Bạn chấm mấy sao?</span>
+        <div class="stars" role="radiogroup" aria-labelledby="rv-stars-label" data-rv-stars>
+          <button type="button" role="radio" aria-checked="false" aria-label="1 sao" data-star="1"><span class="i i-star-line"></span></button>
+          <button type="button" role="radio" aria-checked="false" aria-label="2 sao" data-star="2"><span class="i i-star-line"></span></button>
+          <button type="button" role="radio" aria-checked="false" aria-label="3 sao" data-star="3"><span class="i i-star-line"></span></button>
+          <button type="button" role="radio" aria-checked="false" aria-label="4 sao" data-star="4"><span class="i i-star-line"></span></button>
+          <button type="button" role="radio" aria-checked="false" aria-label="5 sao" data-star="5"><span class="i i-star-line"></span></button>
+        </div>
+      </div>
+      <div class="dlg-field">
+        <label for="rv-text">Kể ngắn về buổi làm thử</label>
+        <textarea class="inp" id="rv-text" name="text" rows="4" placeholder="Nghệ nhân hướng dẫn thế nào, bạn làm được gì…"></textarea>
+      </div>
+      <div class="confirm__actions">
+        <button class="btn btn-line" type="button" data-close>Để sau</button>
+        <button class="btn btn-primary" type="submit" data-rv-go>Gửi đánh giá</button>
+      </div>
+    </form>
+  </div>
+</main>

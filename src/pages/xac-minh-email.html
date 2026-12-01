@@ -1,0 +1,39 @@
+<!--meta
+title: Xác minh email · Chạm Nghề
+description: Nhập mã 6 số Chạm Nghề vừa gửi tới email của bạn.
+layout: auth
+css: p-auth
+js: p-auth
+-->
+<main id="main" class="auth">
+  <div class="auth__side">
+    <a class="auth__logo" href="index.html" aria-label="Chạm Nghề, về trang chủ"><img src="assets/img/1fe5392305.webp" alt="" width="170" height="36"></a>
+    <div class="auth__body" data-enter>
+      <span class="auth__icon" aria-hidden="true"><span class="i i-mail-26"></span></span>
+      <h1 class="t-h2">Kiểm tra email của bạn</h1>
+      <p class="auth__lead" id="otp-lead">Mã 6 số đã gửi tới <b data-v-email>email của bạn</b>. Mã dùng được trong 10 phút.</p>
+      <form class="auth__body auth__form" data-verify novalidate>
+        <fieldset class="otp-set">
+          <legend class="sr-only">Mã xác minh 6 số</legend>
+          <div class="otp" aria-describedby="otp-lead otp-msg">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" aria-label="Số thứ 1">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" aria-label="Số thứ 2">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" aria-label="Số thứ 3">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" aria-label="Số thứ 4">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" aria-label="Số thứ 5">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" aria-label="Số thứ 6">
+          </div>
+          <p class="otp-msg" id="otp-msg" data-otp-msg role="alert"></p>
+        </fieldset>
+        <button class="btn btn-primary btn--52 btn--block" type="submit">Xác minh</button>
+      </form>
+      <p class="auth__alt">Chưa nhận được mã? <button class="tlink" type="button" data-resend aria-live="polite">Gửi lại sau 1:00</button></p>
+      <p class="auth__alt auth__alt--mid">Nhập sai email? <a class="tlink tlink--muted" href="dang-ky.html" data-change-email>Đổi email</a></p>
+    </div>
+    <p class="auth__foot">© 2026 Chạm Nghề · Điều khoản · Bảo mật</p>
+  </div>
+  <figure class="auth__photo">
+    <img src="assets/img/c9445b8852.webp" alt="Bà cụ dệt chiếu cói nhiều màu bên khung gỗ ở Định Yên" width="1100" height="733" fetchpriority="high">
+    <figcaption class="auth__chip"><span class="i i-pin"></span>Thợ dệt chiếu ở Định Yên, Đồng Tháp</figcaption>
+  </figure>
+</main>

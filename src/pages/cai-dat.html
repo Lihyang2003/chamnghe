@@ -1,0 +1,103 @@
+<!--meta
+title: Cài đặt · Chạm Nghề
+description: Thông báo, ngôn ngữ và bảo mật tài khoản Chạm Nghề.
+nav:
+css: p-auth, p-account
+js: p-auth, p-account
+-->
+<main id="main" class="acct">
+  <div class="wrap acct__in">
+    <aside class="acct-side" data-acct-side aria-label="Tài khoản"></aside>
+    <div class="acct-main">
+      <h1 class="t-h1">Cài đặt</h1>
+
+      <section class="set-sec" aria-labelledby="set-noti">
+        <h2 class="t-h4" id="set-noti">Thông báo</h2>
+        <div class="set-row">
+          <div class="set-row__txt"><b id="sw-weekly-l">Gợi ý chỗ trống cuối tuần</b><span id="sw-weekly-d">Email mỗi thứ Năm, 3 chỗ gần TP.HCM.</span></div>
+          <button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="sw-weekly-l" aria-describedby="sw-weekly-d" data-switch="weekly"></button>
+        </div>
+        <div class="set-row">
+          <div class="set-row__txt"><b id="sw-zalo-l">Nhắc lịch qua Zalo</b><span id="sw-zalo-d">Trước buổi làm thử 1 ngày.</span></div>
+          <button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="sw-zalo-l" aria-describedby="sw-zalo-d" data-switch="zaloRemind"></button>
+        </div>
+        <div class="set-row">
+          <div class="set-row__txt"><b id="sw-saved-l">Tin từ nơi đã lưu</b><span id="sw-saved-d">Khi lò, xưởng bạn đã lưu mở thêm lịch.</span></div>
+          <button class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="sw-saved-l" aria-describedby="sw-saved-d" data-switch="savedNews"></button>
+        </div>
+      </section>
+
+      <section class="set-sec" aria-labelledby="set-lang">
+        <h2 class="t-h4" id="set-lang">Ngôn ngữ</h2>
+        <div class="set-row">
+          <div class="set-row__txt"><label for="set-lang-sel">Ngôn ngữ hiển thị</label></div>
+          <div class="set-select">
+            <select id="set-lang-sel" data-set-lang>
+              <option value="vi">Tiếng Việt</option>
+              <option value="en">English</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="set-sec" aria-labelledby="set-sec">
+        <h2 class="t-h4" id="set-sec">Bảo mật</h2>
+        <div class="set-row">
+          <div class="set-row__txt"><b>Mật khẩu</b><span data-pw-when>Đổi lần cuối 2 tháng trước.</span></div>
+          <button class="btn btn-outline btn--40s" type="button" aria-expanded="false" aria-controls="set-pw" data-pw-toggle>Đổi mật khẩu</button>
+        </div>
+        <div class="set-pw" id="set-pw" data-pw-panel>
+          <div>
+            <form data-pw-form novalidate>
+              <div class="field">
+                <label class="field__label" for="cp-cur">Mật khẩu hiện tại</label>
+                <div class="inp-wrap">
+                  <input class="inp inp--48" id="cp-cur" name="current" type="password" autocomplete="current-password" required aria-describedby="cp-cur-err">
+                  <button class="pw-toggle" type="button" aria-pressed="false" aria-label="Hiện mật khẩu" aria-controls="cp-cur">Hiện</button>
+                </div>
+                <p class="ferr" id="cp-cur-err" aria-live="polite"><span><span class="i i-alert"></span><span data-msg></span></span></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="cp-new">Mật khẩu mới</label>
+                <div class="inp-wrap">
+                  <input class="inp inp--48" id="cp-new" name="password" type="password" autocomplete="new-password" required aria-describedby="cp-meter cp-new-err">
+                  <button class="pw-toggle" type="button" aria-pressed="false" aria-label="Hiện mật khẩu" aria-controls="cp-new">Hiện</button>
+                </div>
+                <p class="ferr" id="cp-new-err" aria-live="polite"><span><span class="i i-alert"></span><span data-msg></span></span></p>
+              </div>
+              <div class="meter" id="cp-meter" data-level="0" aria-live="polite"><span class="meter__bar"></span><span class="meter__bar"></span><span class="meter__bar"></span><span class="meter__bar"></span><span class="meter__label"></span></div>
+              <div class="field">
+                <label class="field__label" for="cp-new2">Nhập lại mật khẩu mới</label>
+                <div class="inp-wrap">
+                  <input class="inp inp--48" id="cp-new2" name="confirm" type="password" autocomplete="new-password" required aria-describedby="cp-new2-err">
+                  <button class="pw-toggle" type="button" aria-pressed="false" aria-label="Hiện mật khẩu" aria-controls="cp-new2">Hiện</button>
+                </div>
+                <p class="ferr" id="cp-new2-err" aria-live="polite"><span><span class="i i-alert"></span><span data-msg></span></span></p>
+              </div>
+              <div class="actions">
+                <button class="btn btn-primary btn--44s" type="submit">Lưu mật khẩu mới</button>
+                <button class="btn btn-text btn--44s" type="button" data-pw-cancel>Hủy</button>
+              </div>
+            </form>
+          </div>
+        </div>
+        <div class="set-row">
+          <div class="set-row__txt"><b>Đăng nhập bằng Google</b><span data-google-email>Chưa liên kết</span></div>
+          <span data-link-slot="google"></span>
+        </div>
+        <div class="set-row">
+          <div class="set-row__txt"><b>Đăng nhập bằng Zalo</b><span data-zalo-note hidden></span></div>
+          <span data-link-slot="zalo"></span>
+        </div>
+      </section>
+
+      <section class="set-sec" aria-labelledby="set-del">
+        <h2 class="t-h4" id="set-del">Xóa tài khoản</h2>
+        <div class="set-row">
+          <div class="set-row__txt"><b>Xóa vĩnh viễn tài khoản và Sổ nghề</b><span>Chỗ đã đặt sắp tới sẽ bị hủy. Không khôi phục được.</span></div>
+          <button class="btn btn-danger-line btn--40s" type="button" data-open="delete-account" style="padding:0 20px"><span class="i i-trash"></span>Xóa tài khoản</button>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>

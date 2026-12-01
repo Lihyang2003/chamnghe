@@ -1,0 +1,24 @@
+/* Hộp thoại Chia sẻ (Figma 378:5670) */
+.share-dlg { --w: 480px; display: grid; gap: 16px; padding: 28px; }
+.share-item { display: flex; align-items: center; gap: 14px; }
+.share-item img { flex: none; width: 72px; height: 60px; border-radius: 10px; object-fit: cover; background: var(--bg-tint); }
+.share-item__text { min-width: 0; display: grid; gap: 2px; font-size: 14px; line-height: 20px; }
+.share-item__title { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.share-item__meta { color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.share-url { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 6px 6px 14px; border: 1px solid var(--border-muted); border-radius: 12px; transition: border-color var(--dur) var(--ease); }
+.share-url:hover { border-color: var(--border-strong); }
+.share-url__text { flex: 1; min-width: 0; font-size: 14px; line-height: 20px; word-break: break-all; user-select: all; }
+.share-url__btn { flex: none; --h: 40px; padding: 0 20px; font-size: 16px; line-height: 24px; min-width: 112px; }
+.share-url__btn.is-done { background: var(--bg-secondary); }
+.share-url__btn.is-done::before { content: ""; width: 16px; height: 16px; background: currentColor; -webkit-mask: url(../icons/icon-check.svg) center / contain no-repeat; mask: url(../icons/icon-check.svg) center / contain no-repeat; }
+.share-apps { display: flex; gap: 12px; }
+.share-app { flex: 1 1 0; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 48px; padding: 0 14px; border: 1px solid var(--border-muted); border-radius: var(--radius-pill); font: 600 14px/20px var(--font-body); white-space: nowrap; transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease), transform 120ms var(--ease); }
+.share-app .i { --s: 18px; }
+.share-app:hover { border-color: var(--border-strong); background: var(--bg-page); }
+.share-app:active { transform: scale(0.97); }
+@media (max-width: 640px) {
+  .ov .share-dlg { padding: 24px 20px calc(24px + env(safe-area-inset-bottom)); }
+  .share-apps { gap: 8px; }
+  .share-app { padding: 0 8px; }
+}
+@media (max-width: 360px) { .share-apps { flex-wrap: wrap; } .share-app { flex-basis: calc(50% - 4px); } }

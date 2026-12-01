@@ -1,0 +1,59 @@
+<!--meta
+title: Thủ công · Nghề thủ công miền Tây · Chạm Nghề
+description: Gốm đỏ, dệt chiếu, lụa Tân Châu, đan lác: các nghề làm bằng tay ở miền Tây và nơi đang nhận khách làm thử.
+nav: nghe-thu-cong
+css: p-nghe-thu-cong
+-->
+<main id="main">
+  <section class="ct-title" aria-labelledby="page-title">
+    <div class="wrap ct-title__in" data-enter data-title>
+      <nav class="crumbs" aria-label="Đường dẫn">
+        <a href="index.html">Trang chủ</a><span aria-hidden="true">/</span><a href="nghe-thu-cong.html">Nghề thủ công</a><span aria-hidden="true">/</span><span aria-current="page" data-group-crumb>Thủ công</span>
+      </nav>
+      <h1 class="t-h1" id="page-title" data-group-name>Thủ công</h1>
+      <p class="t-body-lg c-muted ct-title__lead" data-group-intro>14 nghề làm bằng tay từ đất, cói, tơ và lác. 9 nghề đang có nơi nhận khách làm thử.</p>
+    </div>
+  </section>
+
+  <div class="ct-filter" data-filterbar>
+    <div class="wrap ct-filter__in">
+      <div class="ct-filter__scroll">
+        <div class="chips ct-filter__chips" role="group" aria-label="Lọc theo tỉnh" data-tinh-chips>
+          <button class="chip" type="button" data-tinh="" aria-pressed="true">Cả 4 tỉnh</button>
+          <button class="chip" type="button" data-tinh="vinh-long" aria-pressed="false">Vĩnh Long</button>
+          <button class="chip" type="button" data-tinh="dong-thap" aria-pressed="false">Đồng Tháp</button>
+          <button class="chip" type="button" data-tinh="an-giang" aria-pressed="false">An Giang</button>
+          <button class="chip" type="button" data-tinh="can-tho" aria-pressed="false">Cần Thơ</button>
+        </div>
+      </div>
+      <div class="ct-filter__right">
+        <button class="ng-sort" type="button" data-popover="ng-sort" aria-haspopup="listbox" aria-expanded="false" data-sort-btn>
+          <span>Sắp xếp: <span data-sort-label>Có nơi làm thử trước</span></span><span class="i i-down"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="popover ct-pop" data-popover-panel="ng-sort" hidden role="listbox" aria-label="Sắp xếp" data-sort-menu></div>
+
+  <section class="ng-grid" aria-labelledby="list-title">
+    <div class="wrap">
+      <h2 class="sr-only" id="list-title">Các nghề trong nhóm</h2>
+      <p class="sr-only" aria-live="polite" data-live></p>
+      <div class="grid grid--3 ng-grid__list" data-grid></div>
+      <div class="ct-empty" data-empty hidden>
+        <span class="ct-empty__icon" aria-hidden="true"><span class="i i-search"></span></span>
+        <h2 class="t-h4">Nhóm này chưa có nghề ở tỉnh bạn chọn</h2>
+        <p class="c-muted">Chọn “Cả 4 tỉnh” để xem lại toàn bộ nhóm.</p>
+        <button class="btn btn-outline btn--44" type="button" data-reset>Xem cả 4 tỉnh</button>
+      </div>
+      <button class="btn btn-outline ng-more" type="button" data-more hidden>Xem thêm</button>
+    </div>
+  </section>
+
+  <section class="ng-others section--page" aria-labelledby="others-title">
+    <div class="wrap">
+      <h2 class="t-h2" id="others-title">Các nhóm khác</h2>
+      <div class="ng-others__list" data-others></div>
+    </div>
+  </section>
+</main>

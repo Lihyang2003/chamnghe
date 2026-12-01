@@ -168,7 +168,8 @@ a:hover .media > img, .media.is-zoom:hover > img { transform: scale(1.03); }
 .card-exp__price { font-weight: 600; }
 .card-exp__seats { font: 600 12px/16px var(--font-body); color: var(--text-brand); }
 .card-exp__link::after { content: ""; position: absolute; inset: 0; z-index: 0; }
-.card-exp .save-btn { position: relative; z-index: 2; }
+.card-exp .save-btn { position: absolute; z-index: 2; }
+.card-exp .media, .card-craft .media { isolation: auto; }
 
 /* ---------- Card/Craft ---------- */
 .card-craft { position: relative; display: flex; flex-direction: column; gap: 14px; transition: transform var(--dur) var(--ease); }
@@ -188,7 +189,7 @@ a:hover .media > img, .media.is-zoom:hover > img { transform: scale(1.03); }
 .rating { display: inline-flex; align-items: center; gap: 4px; font: 500 14px/20px var(--font-body); }
 .rating .i { --s: 16px; color: var(--yellow-500); }
 .card-craft__link::after { content: ""; position: absolute; inset: 0; z-index: 0; }
-.card-craft .save-btn { position: relative; z-index: 2; }
+.card-craft .save-btn { position: absolute; z-index: 2; }
 
 /* ---------- Form fields ---------- */
 .field { display: grid; gap: 6px; }
@@ -236,7 +237,7 @@ a:hover .media > img, .media.is-zoom:hover > img { transform: scale(1.03); }
 .hdr-actions { display: flex; align-items: center; gap: 12px; }
 .avatar-btn { width: 44px; height: 44px; border-radius: 50%; overflow: hidden; border: 2px solid var(--bg-surface); box-shadow: 0 0 0 1px var(--border-subtle); flex: none; transition: box-shadow var(--dur) var(--ease); }
 .avatar-btn:hover, .avatar-btn[aria-expanded="true"] { box-shadow: 0 0 0 2px var(--orange-600); }
-.avatar-btn img { width: 100%; height: 100%; object-fit: cover; }
+.avatar-btn img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
 .menu-btn { display: none; width: 44px; height: 44px; border-radius: 50%; place-items: center; border: 1px solid var(--border-subtle); flex: none; }
 .menu-btn .i { --s: 22px; }
 html[data-auth="in"] [data-auth-show="out"], html:not([data-auth="in"]) [data-auth-show="in"] { display: none !important; }
@@ -256,7 +257,7 @@ html[data-auth="in"] [data-auth-show="out"], html:not([data-auth="in"]) [data-au
 }
 @media (max-width: 640px) {
   .hdr-search { min-width: 0; max-width: none; width: 44px; flex: 0 0 44px; padding: 0; justify-content: center; }
-  .hdr-search span { display: none; }
+  .hdr-search span:not(.i) { display: none; }
   .lang-btn { display: none; }
   .hdr-actions .btn-outline { display: none; }
   .hdr-actions .btn { --h: 40px; padding: 0 16px; }
@@ -315,6 +316,7 @@ html[data-auth="in"] [data-auth-show="out"], html:not([data-auth="in"]) [data-au
   .footer-col--contact { width: 100%; }
   .newsletter { padding: 24px 20px; }
   .newsletter form { flex-direction: column; }
+  .newsletter .input { flex: none; height: 52px; }
   .footer-bottom { flex-direction: column; align-items: flex-start; }
   .footer-bottom nav { flex-wrap: wrap; gap: 16px; }
 }
@@ -328,7 +330,7 @@ html[data-auth="in"] [data-auth-show="out"], html:not([data-auth="in"]) [data-au
 .ov.is-open .dialog { transform: none; opacity: 1; }
 .dialog__close { position: absolute; right: 16px; top: 16px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; transition: background-color var(--dur) var(--ease); }
 .dialog__close:hover { background: var(--bg-tint); }
-.ov--drawer { place-items: stretch end; padding: 0; }
+.ov--drawer { place-items: stretch end; padding: 0; grid-template-rows: minmax(0, 1fr); }
 .drawer { position: relative; width: min(100%, var(--w, 440px)); height: 100%; background: var(--bg-surface); display: flex; flex-direction: column; transform: translateX(100%); transition: transform 360ms var(--ease-out); box-shadow: var(--shadow-lg); }
 .ov.is-open .drawer { transform: none; }
 .ov--top { place-items: start stretch; padding: 0; }
@@ -340,6 +342,7 @@ html[data-auth="in"] [data-auth-show="out"], html:not([data-auth="in"]) [data-au
 body.is-locked { overflow: hidden; }
 @media (max-width: 640px) {
   .ov { padding: 0; place-items: end stretch; }
+  .ov.ov--top { place-items: start stretch; }
   .ov .dialog { width: 100%; max-height: 92vh; border-radius: 24px 24px 0 0; padding: 28px 20px 24px; transform: translateY(40px); }
 }
 
@@ -359,8 +362,9 @@ body.is-locked { overflow: hidden; }
 .crumbs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 14px; line-height: 20px; color: var(--text-muted); }
 .crumbs a { transition: color var(--dur) var(--ease); }
 .crumbs a:hover { color: var(--text-brand); }
-.crumbs span[aria-hidden] { color: var(--border-muted); }
-.crumbs [aria-current] { color: var(--text-primary); font-weight: 500; }
+.crumbs span[aria-hidden] { color: var(--text-subtle); }
+.crumbs a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.crumbs [aria-current] { color: var(--text-primary); font-weight: 400; }
 
 /* ---------- Motion: hero vào trang một lần ---------- */
 [data-enter] > * { opacity: 0; transform: translateY(18px); }
@@ -368,9 +372,20 @@ html.is-ready [data-enter] > * { opacity: 1; transform: none; transition: opacit
 html.is-ready [data-enter] > *:nth-child(2) { transition-delay: 90ms; }
 html.is-ready [data-enter] > *:nth-child(3) { transition-delay: 180ms; }
 html.is-ready [data-enter] > *:nth-child(4) { transition-delay: 270ms; }
+html.is-ready [data-enter] > *:nth-child(n+5) { transition-delay: 340ms; }
 .no-js [data-enter] > * { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
   [data-enter] > * { opacity: 1; transform: none; }
+}
+
+/* Điện thoại: tiêu đề thẻ không cần giữ chỗ 2 dòng */
+@media (max-width: 640px) { .card-exp__title { min-height: 0; } }
+
+/* Hàng thẻ vuốt ngang trên điện thoại: thêm class .rail-phone cho lưới */
+@media (max-width: 640px) {
+  .rail-phone { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 82%; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); margin-inline: calc(var(--pad) * -1); padding: 4px var(--pad) 12px; scrollbar-width: none; }
+  .rail-phone::-webkit-scrollbar { display: none; }
+  .rail-phone > * { scroll-snap-align: start; }
 }

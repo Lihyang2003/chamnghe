@@ -1,0 +1,16 @@
+<div class="ov ov-confirm" data-overlay="delete-account" hidden role="dialog" aria-modal="true" aria-labelledby="del-title" aria-describedby="del-desc">
+  <div class="ov__scrim"></div>
+  <form class="dialog confirm del" style="--w: 480px" data-delete-form novalidate>
+    <span class="del__icon" aria-hidden="true"><span class="i i-trash"></span></span>
+    <h2 class="confirm__title" id="del-title">Xóa tài khoản vĩnh viễn?</h2>
+    <p class="confirm__text" id="del-desc" data-del-text>Hồ sơ, Đã lưu và Sổ nghề sẽ bị xóa. Không khôi phục được.</p>
+    <div class="del__field">
+      <label class="del__label" for="del-word">Gõ XÓA để xác nhận</label>
+      <input class="del__input" id="del-word" name="confirm" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" data-autofocus aria-describedby="del-desc">
+    </div>
+    <div class="confirm__actions">
+      <button class="btn btn-line" type="button" data-close>Hủy</button>
+      <button class="btn btn-danger" type="submit" data-del-go disabled>Xóa vĩnh viễn</button>
+    </div>
+  </form>
+</div>

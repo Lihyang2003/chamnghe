@@ -1,0 +1,52 @@
+<!--meta
+title: Tạo tài khoản · Chạm Nghề
+description: Tạo tài khoản Chạm Nghề miễn phí để đặt chỗ, lưu nghề và giữ Sổ nghề.
+layout: auth
+css: p-auth
+js: p-auth
+-->
+<main id="main" class="auth">
+  <div class="auth__side">
+    <a class="auth__logo" href="index.html" aria-label="Chạm Nghề, về trang chủ"><img src="assets/img/1fe5392305.webp" alt="" width="170" height="36"></a>
+    <div class="auth__body" data-enter>
+      <h1 class="t-h2">Tạo tài khoản</h1>
+      <p class="auth__lead">Miễn phí. Dùng để đặt chỗ, lưu nghề và giữ Sổ nghề.</p>
+      <button class="btn btn-line btn--52 btn--block" type="button" data-social="google">Tiếp tục với Google</button>
+      <button class="btn btn-line btn--52 btn--block" type="button" data-social="zalo"><span class="i i-zalo"></span>Tiếp tục với Zalo</button>
+      <p class="auth__or">hoặc dùng email</p>
+      <form class="auth__body auth__form" data-signup novalidate>
+        <div class="field">
+          <label class="field__label" for="su-name">Họ và tên</label>
+          <input class="inp" id="su-name" name="name" type="text" autocomplete="name" placeholder="Nguyễn Minh Anh" required aria-describedby="su-name-err">
+          <p class="ferr" id="su-name-err" aria-live="polite"><span><span class="i i-alert"></span><span data-msg></span></span></p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="su-email">Email</label>
+          <input class="inp" id="su-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="minhanh@email.com" required aria-describedby="su-email-err">
+          <p class="ferr" id="su-email-err" aria-live="polite"><span><span class="i i-alert"></span><span data-msg></span></span></p>
+        </div>
+        <p class="auth__exists swap-in" data-exists hidden><a class="tlink" href="dang-nhap.html">Đăng nhập bằng email này</a></p>
+        <div class="field">
+          <label class="field__label" for="su-pw">Mật khẩu</label>
+          <div class="inp-wrap">
+            <input class="inp" id="su-pw" name="password" type="password" autocomplete="new-password" placeholder="••••••••" required aria-describedby="su-pw-hint su-pw-err">
+            <button class="pw-toggle" type="button" aria-pressed="false" aria-label="Hiện mật khẩu" aria-controls="su-pw">Hiện</button>
+          </div>
+          <p class="fhint" id="su-pw-hint" data-pw-hint>Ít nhất 8 ký tự, có cả chữ và số.</p>
+          <p class="ferr" id="su-pw-err" aria-live="polite"><span><span class="i i-alert"></span><span data-msg></span></span></p>
+        </div>
+        <div class="field">
+          <label class="cbox"><input type="checkbox" name="terms" checked aria-describedby="su-terms-err"><span class="cbox__box"><span class="i i-check"></span></span><span>Tôi đồng ý với Điều khoản sử dụng và Chính sách bảo mật</span></label>
+          <p class="ferr" id="su-terms-err" aria-live="polite"><span><span class="i i-alert"></span><span data-msg></span></span></p>
+        </div>
+        <button class="btn btn-primary btn--52 btn--block" type="submit">Tạo tài khoản</button>
+      </form>
+      <p class="auth__alt">Đã có tài khoản? <a class="tlink" href="dang-nhap.html">Đăng nhập</a></p>
+    </div>
+    <p class="auth__foot">© 2026 Chạm Nghề · Điều khoản · Bảo mật</p>
+  </div>
+  <figure class="auth__photo">
+    <img src="assets/img/f5e1c48113.webp" alt="Tay nghệ nhân chuốt miệng chum gốm mộc ở lò ông Tâm, Mang Thít" width="1100" height="733" fetchpriority="high">
+    <figcaption class="auth__chip"><span class="i i-pin"></span>Lò gốm ông Tâm, Mang Thít</figcaption>
+  </figure>
+</main>

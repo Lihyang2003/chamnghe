@@ -1,0 +1,55 @@
+/* Chạm Nghề · Chào mừng sau đăng ký (Figma 378:5500 bước 1, 378:5579 bước 2)
+   Bước 1 rộng 668 (3 ô 196 + 2×12 + 2×28), bước 2 rộng 560; đổi bước thì khung co giãn mượt. */
+.dialog.wel { --w: 668px; padding: 28px; overflow-x: hidden; box-shadow: var(--shadow-md); transition: transform 320ms var(--ease-out), opacity 240ms var(--ease), width 360ms var(--ease-out), height 360ms var(--ease-out); }
+.dialog.wel[data-step="2"] { --w: 560px; }
+.wel__track { position: relative; }
+.wel__step { display: grid; gap: 16px; }
+.wel__step.is-in { animation: wel-in 380ms var(--ease-out) both; }
+.wel__step.is-in-back { animation: wel-in-back 380ms var(--ease-out) both; }
+@keyframes wel-in { from { opacity: 0; transform: translateX(28px); } }
+@keyframes wel-in-back { from { opacity: 0; transform: translateX(-28px); } }
+.wel__prog { display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; color: var(--text-muted); }
+.wel__prog i { width: 28px; height: 4px; border-radius: 2px; background: var(--bg-divider); transition: background-color 300ms var(--ease); }
+.wel__prog i.is-on { background: var(--bg-brand); }
+.wel__title { font: 700 32px/40px var(--font-display); font-variation-settings: "opsz" 14; letter-spacing: -0.01em; }
+.wel__title:focus { outline: none; }
+@media (min-width: 721px) { .wel__title { margin-right: -16px; } }
+.wel__text { color: var(--text-muted); }
+.wel__tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.wel__tile { position: relative; display: grid; gap: 8px; padding: 8px 8px 12px; border-radius: 16px; border: 1px solid var(--border-subtle); background: var(--bg-surface); text-align: left; transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), transform 160ms var(--ease); }
+.wel__tile img { width: 100%; height: 110px; object-fit: cover; border-radius: 10px; transition: transform 500ms var(--ease-out); }
+.wel__tile > span { display: flex; align-items: center; justify-content: space-between; min-height: 20px; padding: 0 4px; font: 600 14px/20px var(--font-body); }
+.wel__tile .i { --s: 18px; color: var(--text-brand); opacity: 0; transform: scale(0.4) rotate(-20deg); transition: opacity 160ms var(--ease), transform 260ms var(--ease-out); }
+.wel__tile:hover { border-color: var(--border-muted); }
+.wel__tile:hover img { transform: scale(1.02); }
+.wel__tile:active { transform: scale(0.98); }
+.wel__tile[aria-pressed="true"] { background: var(--bg-brand-soft); border-color: var(--border-brand); box-shadow: inset 0 0 0 1px var(--border-brand); }
+.wel__tile[aria-pressed="true"] .i { opacity: 1; transform: none; }
+.wel__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.wel__chip { display: inline-flex; align-items: center; gap: 0; height: 42px; padding: 0 16px; border-radius: var(--radius-pill); border: 1px solid var(--border-subtle); background: var(--bg-surface); font: 500 14px/20px var(--font-body); color: var(--text-primary); transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease), padding 220ms var(--ease-out), gap 220ms var(--ease-out), transform 140ms var(--ease); }
+.wel__chip .i { --s: 14px; width: 0; opacity: 0; transition: width 220ms var(--ease-out), opacity 160ms var(--ease); }
+.wel__chip:hover { border-color: var(--border-strong); }
+.wel__chip:active { transform: scale(0.96); }
+.wel__chip[aria-pressed="true"] { gap: 6px; padding: 0 16px 0 12px; background: var(--bg-brand-soft); border-color: var(--border-brand); color: var(--text-brand); }
+.wel__chip[aria-pressed="true"] .i { width: 14px; opacity: 1; }
+.wel__field { display: grid; gap: 6px; }
+.wel__label { font: 600 14px/20px var(--font-body); }
+.wel__select { width: 100%; height: 48px; padding: 0 44px 0 16px; border: 1px solid var(--border-muted); border-radius: 12px; background: var(--bg-surface) url("../icons/icon-down-3.svg") right 14px center / 18px no-repeat; font-size: 16px; -webkit-appearance: none; appearance: none; cursor: pointer; transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+.wel__select:hover { border-color: var(--border-strong); }
+.wel__select:focus { outline: none; border-color: var(--border-brand); box-shadow: inset 0 0 0 1px var(--border-brand); }
+.wel__foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 8px; }
+.wel__foot .btn { --h: 48px; padding: 0 24px; }
+.wel__skip { min-height: 44px; padding: 0 4px; font: 600 16px/24px var(--font-body); color: var(--text-muted); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: color var(--dur) var(--ease), text-decoration-color var(--dur) var(--ease); border-radius: 6px; }
+.wel__skip:hover { color: var(--text-primary); text-decoration-color: currentColor; }
+.wel__count { display: inline-block; min-width: 1ch; }
+.wel__count.is-bump { animation: wel-bump 280ms var(--ease-out); }
+@keyframes wel-bump { 50% { transform: translateY(-3px); } }
+@media (max-width: 720px) {
+  .dialog.wel, .dialog.wel[data-step="2"] { --w: 560px; }
+  .wel__tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wel__title { font-size: 26px; line-height: 34px; }
+}
+@media (max-width: 640px) {
+  .ov .dialog.wel { padding: 24px 20px 20px; }
+  .wel__tile img { height: 88px; }
+}

@@ -1,0 +1,58 @@
+/* 7.5 Liên hệ (Figma 376:4872). Phần chung ở pg-info.css */
+.contact { display: flex; align-items: flex-start; gap: 72px; padding-top: 24px; padding-bottom: 72px; }
+.contact__info { flex: 1 1 0; min-width: 0; }
+.contact-list li { border-bottom: 1px solid var(--border-subtle); }
+.contact-row { position: relative; display: flex; align-items: center; gap: 16px; min-height: 80px; padding: 18px 0; color: var(--text-primary); -webkit-tap-highlight-color: transparent; }
+.contact-row > .i { --s: 22px; color: var(--text-brand); transition: transform 300ms var(--ease-out); }
+.contact-row__txt { flex: 1 1 0; min-width: 0; display: grid; gap: 2px; }
+.contact-row__txt > span { font-size: 14px; line-height: 20px; color: var(--text-muted); }
+.contact-row__txt > b { font-weight: 500; font-size: 16px; line-height: 24px; overflow-wrap: anywhere; transition: color var(--dur) var(--ease); }
+.contact-row__go { display: inline-flex; align-items: center; gap: 4px; font: 600 14px/20px var(--font-body); color: var(--text-brand); opacity: 0; transform: translateX(-8px); transition: opacity 200ms var(--ease), transform 260ms var(--ease-out); white-space: nowrap; }
+.contact-row__go .i { --s: 16px; }
+a.contact-row:hover .contact-row__txt > b { color: var(--text-brand); }
+a.contact-row:hover > .i { transform: scale(1.12) rotate(-6deg); }
+a.contact-row:hover .contact-row__go, a.contact-row:focus-visible .contact-row__go { opacity: 1; transform: none; }
+a.contact-row:active { transform: scale(0.995); }
+.contact-open { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--radius-pill); font: 600 12px/16px var(--font-body); background: var(--bg-secondary-soft); color: var(--text-secondary); white-space: nowrap; }
+.contact-open::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--status-success); box-shadow: 0 0 0 0 rgba(30, 158, 90, 0.4); animation: open-pulse 2s var(--ease) infinite; }
+.contact-open.is-closed { background: var(--bg-tint); color: var(--text-muted); }
+.contact-open.is-closed::before { background: var(--neutral-400); animation: none; }
+@keyframes open-pulse { 0% { box-shadow: 0 0 0 0 rgba(30, 158, 90, 0.4); } 70% { box-shadow: 0 0 0 6px rgba(30, 158, 90, 0); } 100% { box-shadow: 0 0 0 0 rgba(30, 158, 90, 0); } }
+
+.contact-map { display: block; height: 260px; margin-top: 0; border-radius: 16px; }
+.contact-map > img { position: absolute; inset: 0; }
+.contact-map__tag { position: absolute; left: 16px; bottom: 16px; z-index: 1; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px 8px 12px; border-radius: var(--radius-pill); background: var(--bg-surface); box-shadow: var(--shadow-sm); font: 600 14px/20px var(--font-body); opacity: 0; transform: translateY(6px); transition: opacity 220ms var(--ease), transform 300ms var(--ease-out); }
+.contact-map__tag .i { --s: 16px; color: var(--text-brand); }
+.contact-map:hover .contact-map__tag, .contact-map:focus-visible .contact-map__tag { opacity: 1; transform: none; }
+.contact-map:hover > img { transform: scale(1.03); }
+
+.contact .form-card .textarea { height: 140px; min-height: 140px; }
+#gui-tin-nhan { scroll-margin-top: calc(var(--header-h) + 16px); }
+
+/* Tuyển dụng, báo chí */
+.contact-more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding-bottom: 96px; }
+.contact-more__item { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; justify-items: start; gap: 8px; padding: 24px; border: 1px solid var(--border-subtle); border-radius: 16px; scroll-margin-top: calc(var(--header-h) + 24px); }
+.contact-more__item p { font-size: 14px; line-height: 20px; max-width: 520px; }
+.contact-more__item .link-arrow { margin-top: 4px; font-size: 14px; line-height: 20px; color: var(--text-brand); min-height: 44px; margin-bottom: -8px; }
+
+@media (max-width: 1100px) {
+  .contact { gap: 40px; }
+  .contact .form-card { width: 52%; }
+}
+@media (max-width: 900px) {
+  .contact { flex-direction: column; align-items: stretch; padding-bottom: 48px; }
+  .contact .form-card { width: 100%; }
+  .contact-more { grid-template-columns: minmax(0, 1fr); padding-bottom: 72px; }
+}
+@media (hover: none) {
+  .contact-row__go { opacity: 1; transform: none; }
+  .contact-map__tag { opacity: 1; transform: none; }
+}
+@media (max-width: 640px) {
+  .contact { padding-top: 8px; }
+  .contact-map { height: 200px; }
+  .contact-row { gap: 14px; }
+}
+@media (max-width: 640px) {
+  .contact-row__go { display: none; }
+}

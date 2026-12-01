@@ -1,0 +1,59 @@
+<!--meta
+title: Nghề thủ công miền Tây · Chạm Nghề
+description: Gốm đỏ, dệt chiếu, lụa, bánh kẹo dân gian, đờn ca tài tử và làng ven sông ở 4 tỉnh miền Tây. Xem nghề nào đang có nơi nhận khách làm thử.
+nav: nghe-thu-cong
+-->
+<main id="main">
+  <section class="ct-title" aria-labelledby="page-title">
+    <div class="wrap ct-title__in" data-enter>
+      <nav class="crumbs" aria-label="Đường dẫn">
+        <a href="index.html">Trang chủ</a><span aria-hidden="true">/</span><span aria-current="page">Nghề thủ công</span>
+      </nav>
+      <h1 class="t-h1" id="page-title">Nghề thủ công miền Tây</h1>
+      <p class="t-body-lg c-muted ct-title__lead" data-intro>32 nghề ở 4 tỉnh, chia làm 4 nhóm. Nghề nào đang có nơi nhận khách thì có nhãn “Có nơi làm thử”.</p>
+    </div>
+  </section>
+
+  <div class="ct-filter" data-filterbar>
+    <div class="wrap ct-filter__in">
+      <div class="ct-filter__scroll">
+        <div class="chips ct-filter__chips" role="group" aria-label="Lọc theo nhóm nghề" data-group-chips>
+          <button class="chip" type="button" data-group="" aria-pressed="true">Tất cả</button>
+          <button class="chip" type="button" data-group="thu-cong" aria-pressed="false">Thủ công</button>
+          <button class="chip" type="button" data-group="banh-keo" aria-pressed="false">Bánh kẹo dân gian</button>
+          <button class="chip" type="button" data-group="nghe-thuat" aria-pressed="false">Nghệ thuật truyền thống</button>
+          <button class="chip" type="button" data-group="ven-song" aria-pressed="false">Làng ven sông</button>
+        </div>
+      </div>
+      <div class="ct-filter__right">
+        <button class="chip chip--drop" type="button" data-popover="ct-tinh" aria-haspopup="listbox" aria-expanded="false" data-tinh-btn>
+          <span data-tinh-label>Tỉnh</span><span class="i i-down"></span>
+        </button>
+        <label class="ct-switch">
+          <input type="checkbox" role="switch" data-only-try>
+          <span class="ct-switch__track" aria-hidden="true"></span>
+          <span>Chỉ nghề có nơi làm thử</span>
+        </label>
+      </div>
+    </div>
+  </div>
+  <div class="popover ct-pop" data-popover-panel="ct-tinh" hidden role="listbox" aria-label="Chọn tỉnh" data-tinh-menu></div>
+
+  <div class="wrap">
+    <div class="ct-result" data-result hidden>
+      <p aria-live="polite"><b data-result-count>0 nghề</b> <span data-result-text>khớp bộ lọc</span></p>
+      <button class="link" type="button" data-reset>Xoá bộ lọc</button>
+    </div>
+  </div>
+
+  <div class="ct-groups" data-groups aria-live="polite"></div>
+
+  <div class="wrap">
+    <div class="ct-empty" data-empty hidden>
+      <span class="ct-empty__icon" aria-hidden="true"><span class="i i-search"></span></span>
+      <h2 class="t-h4">Chưa có nghề nào khớp bộ lọc này</h2>
+      <p class="c-muted">Thử chọn tỉnh khác, hoặc tắt “Chỉ nghề có nơi làm thử”.</p>
+      <button class="btn btn-outline btn--44" type="button" data-reset>Xoá bộ lọc</button>
+    </div>
+  </div>
+</main>

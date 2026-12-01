@@ -1,0 +1,69 @@
+<!--meta
+title: Trải nghiệm làm thử · Chạm Nghề
+description: 48 nơi đang nhận khách ở Vĩnh Long, Đồng Tháp, Cần Thơ và An Giang. Lọc theo nghề, ngày, giá rồi đặt chỗ cùng nghệ nhân.
+nav: trai-nghiem
+-->
+<main id="main" class="xp" data-xp>
+  <section class="wrap xp-title" aria-labelledby="xp-h1" data-enter>
+    <nav class="crumbs xp-crumbs" aria-label="Đường dẫn"><a href="index.html">Trang chủ</a><span aria-hidden="true">/</span><span aria-current="page">Trải nghiệm</span></nav>
+    <h1 class="t-h1" id="xp-h1">Trải nghiệm làm thử</h1>
+    <p class="t-body-lg c-muted">48 nơi đang nhận khách ở Vĩnh Long, Đồng Tháp, Cần Thơ và An Giang</p>
+  </section>
+
+  <div class="xp-bar">
+    <div class="wrap xp-bar__in">
+      <div class="xp-bar__chips" role="group" aria-label="Lọc kết quả">
+        <button class="xp-chip" type="button" data-chip="ngay" data-popover="xp-ngay" aria-expanded="false" aria-haspopup="dialog"><span data-chip-label>Ngày</span><span class="i i-down"></span></button>
+        <button class="xp-chip" type="button" data-chip="khach" data-popover="xp-khach" aria-expanded="false" aria-haspopup="dialog"><span data-chip-label>2 người</span><span class="i i-down"></span></button>
+        <button class="xp-chip" type="button" data-chip="tinh" data-popover="xp-tinh" aria-expanded="false" aria-haspopup="dialog"><span data-chip-label>Tỉnh</span><span class="i i-down"></span></button>
+        <button class="xp-chip" type="button" data-chip="nghe" data-popover="xp-nghe" aria-expanded="false" aria-haspopup="dialog"><span data-chip-label>Nghề</span><span class="i i-down"></span></button>
+        <button class="xp-chip" type="button" data-chip="gia" data-popover="xp-gia" aria-expanded="false" aria-haspopup="dialog"><span data-chip-label>Giá</span><span class="i i-down"></span></button>
+        <button class="xp-chip" type="button" data-chip="tg" data-popover="xp-tg" aria-expanded="false" aria-haspopup="dialog"><span data-chip-label>Thời lượng</span><span class="i i-down"></span></button>
+        <button class="xp-chip xp-chip--plain" type="button" data-open="filters"><span class="i i-filter"></span>Bộ lọc<span class="xp-chip__count" data-filter-count hidden></span></button>
+      </div>
+      <div class="xp-bar__right">
+        <button class="xp-sort" type="button" data-popover="xp-sx" aria-expanded="false" aria-haspopup="dialog"><span class="xp-sort__text"><span class="xp-sort__pre">Sắp xếp: </span><span data-sort-label>Gần TP.HCM nhất</span></span><span class="i i-down"></span></button>
+        <div class="xp-seg" role="group" aria-label="Cách xem kết quả">
+          <button type="button" data-view="list" aria-pressed="true"><span class="xp-seg__long">Danh sách + bản đồ</span><span class="xp-seg__short">Danh sách</span></button>
+          <button type="button" data-view="map" aria-pressed="false"><span class="xp-seg__long">Chỉ bản đồ</span><span class="xp-seg__short">Bản đồ</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="wrap xp-results" data-results aria-labelledby="xp-count">
+    <div class="xp-list">
+      <div class="xp-list__head">
+        <h2 class="xp-count" id="xp-count" data-count aria-live="polite">Đang tìm chỗ trống…</h2>
+        <div class="xp-active" data-active></div>
+      </div>
+      <div class="xp-grid" data-grid></div>
+      <div class="xp-empty" data-empty hidden>
+        <p class="t-h5">Chưa có buổi nào khớp bộ lọc này</p>
+        <p class="c-muted">Thử bỏ bớt điều kiện hoặc chọn ngày khác.</p>
+        <div class="chips xp-empty__alt" data-alt></div>
+        <button class="btn btn-primary" type="button" data-clear-all>Xóa bộ lọc</button>
+      </div>
+      <button class="btn btn-outline xp-more" type="button" data-more hidden>Xem thêm</button>
+    </div>
+    <aside class="xp-map" data-map aria-label="Bản đồ nơi đang nhận khách">
+      <div class="xp-map__canvas" data-canvas>
+        <img src="assets/img/b5d6ff5f6e.webp" alt="Bản đồ minh hoạ bốn tỉnh miền Tây với sông, lò gốm và vườn dừa" width="1280" height="1120" draggable="false">
+        <div class="xp-map__pins" data-pins></div>
+      </div>
+      <div class="xp-map__zoom">
+        <button type="button" data-zoom="1" aria-label="Phóng to bản đồ"><span class="i i-plus"></span></button>
+        <button type="button" data-zoom="-1" aria-label="Thu nhỏ bản đồ"><span class="i i-minus"></span></button>
+      </div>
+      <div class="xp-map__card" data-map-card hidden></div>
+    </aside>
+  </section>
+
+  <div class="popover xp-pop" data-popover-panel="xp-ngay" hidden role="dialog" aria-label="Chọn ngày" data-pop="ngay"></div>
+  <div class="popover xp-pop" data-popover-panel="xp-khach" hidden role="dialog" aria-label="Số người" data-pop="khach"></div>
+  <div class="popover xp-pop" data-popover-panel="xp-tinh" hidden role="dialog" aria-label="Chọn tỉnh" data-pop="tinh"></div>
+  <div class="popover xp-pop" data-popover-panel="xp-nghe" hidden role="dialog" aria-label="Chọn nghề" data-pop="nghe"></div>
+  <div class="popover xp-pop" data-popover-panel="xp-gia" hidden role="dialog" aria-label="Giá mỗi người" data-pop="gia"></div>
+  <div class="popover xp-pop" data-popover-panel="xp-tg" hidden role="dialog" aria-label="Thời lượng" data-pop="tg"></div>
+  <div class="popover xp-pop" data-popover-panel="xp-sx" hidden role="dialog" aria-label="Sắp xếp" data-pop="sx"></div>
+</main>

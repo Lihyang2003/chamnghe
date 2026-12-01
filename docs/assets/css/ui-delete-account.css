@@ -1,0 +1,12 @@
+/* Chạm Nghề · Xóa tài khoản (Figma 378:5845): vòng 52 cam nhạt + thùng rác, ô gõ XÓA, nút đỏ đặc */
+.del__icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--orange-50); }
+.del__icon .i { --s: 24px; background: var(--status-error); }
+.del__field { display: grid; gap: 6px; }
+.del__label { font: 600 14px/20px var(--font-body); }
+.del__input { width: 100%; height: 48px; padding: 0 16px; border: 1px solid var(--border-muted); border-radius: 12px; background: var(--bg-surface); font-size: 16px; letter-spacing: 0.04em; transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+.del__input:hover { border-color: var(--border-strong); }
+.del__input:focus { outline: none; border-color: var(--status-error); box-shadow: inset 0 0 0 1px var(--status-error); }
+.del.is-ready .del__input { border-color: var(--status-error); }
+.del .btn-danger[disabled] { opacity: 0.4; }
+.del.is-ready .btn-danger { animation: del-ready 300ms var(--ease-out); }
+@keyframes del-ready { 50% { transform: scale(1.04); } }

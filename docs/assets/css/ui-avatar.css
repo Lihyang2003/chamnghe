@@ -1,0 +1,41 @@
+/* Chạm Nghề · Đổi ảnh đại diện (Figma 378:5784): khung cắt 280, vòng nét đứt, thanh phóng to, nút Chọn ảnh khác / Lưu ảnh */
+.avd__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.avd__close { display: grid; place-items: center; width: 40px; height: 40px; margin: -4px -6px 0 0; border-radius: 50%; transition: background-color var(--dur) var(--ease), transform 140ms var(--ease); }
+.avd__close .i { --s: 22px; }
+.avd__close:hover { background: var(--bg-tint); }
+.avd__close:active { transform: scale(0.92); }
+.avd__stage { position: relative; justify-self: center; width: 280px; height: 280px; margin: 8px 0; border-radius: 16px; overflow: hidden; background: var(--bg-tint); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.avd__stage:active { cursor: grabbing; }
+.avd__stage:focus-visible { outline-offset: 4px; border-radius: 16px; }
+.avd__stage img { position: absolute; left: 50%; top: 50%; max-width: none; width: auto; height: auto; pointer-events: none; transform-origin: 0 0; transition: opacity 220ms var(--ease); }
+.avd__stage.is-swap img { opacity: 0; }
+.avd__ring { position: absolute; inset: 20px; border-radius: 50%; border: 2px dashed rgba(255, 255, 255, 0.95); box-shadow: 0 0 0 999px rgba(28, 25, 22, 0.18); pointer-events: none; }
+.avd__drop { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(204, 70, 22, 0.72); color: #fff; font-weight: 600; opacity: 0; transition: opacity var(--dur) var(--ease); pointer-events: none; }
+.avd__stage.is-over .avd__drop { opacity: 1; }
+.avd__zoom { display: flex; align-items: center; gap: 4px; }
+.avd__step { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 50%; color: var(--text-primary); transition: background-color var(--dur) var(--ease); }
+.avd__step .i { --s: 18px; }
+.avd__step:hover { background: var(--bg-tint); }
+.avd__range { flex: 1; min-width: 0; height: 44px; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; cursor: pointer; --p: 0%; }
+.avd__range::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(var(--orange-200), var(--orange-200)) 0 0 / var(--p) 100% no-repeat, var(--bg-divider); }
+.avd__range::-moz-range-track { height: 4px; border-radius: 2px; background: var(--bg-divider); }
+.avd__range::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--orange-200); }
+.avd__range::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -8px; border-radius: 50%; background: #fff; border: 2px solid var(--orange-600); box-shadow: var(--shadow-sm); transition: transform 140ms var(--ease); }
+.avd__range::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 2px solid var(--orange-600); }
+.avd__range:active::-webkit-slider-thumb { transform: scale(1.18); }
+.avd__range:focus-visible { outline: none; }
+.avd__range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px var(--orange-100); }
+.avd__presets { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.avd__preset { width: 44px; height: 44px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 1px var(--border-subtle); transition: box-shadow var(--dur) var(--ease), transform 160ms var(--ease); }
+.avd__preset img { width: 100%; height: 100%; object-fit: cover; }
+.avd__preset:hover { transform: translateY(-2px); box-shadow: 0 0 0 2px var(--border-muted); }
+.avd__preset[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--bg-surface), 0 0 0 4px var(--orange-600); }
+.avd__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 8px; }
+.avd__foot .btn { --h: 48px; }
+.avd__pick { cursor: pointer; padding: 0 20px; }
+.avd__pick .i { --s: 18px; }
+.avd__pick:focus-within { outline: 2px solid var(--orange-600); outline-offset: 3px; }
+@media (max-width: 640px) {
+  .avd__stage { width: min(280px, 100%); height: auto; aspect-ratio: 1; }
+  .avd__foot { flex-direction: column-reverse; align-items: stretch; }
+}

@@ -1,0 +1,89 @@
+<!--meta
+title: Liên hệ · Chạm Nghề
+description: Hỏi về chỗ đã đặt, góp ý, hoặc muốn hợp tác. Nhắn Zalo 0292 3868 868, email xinchao@chamnghe.vn, 8:00 – 21:00 cả tuần.
+nav:
+css: pg-info
+js: pg-info
+-->
+<main id="main">
+  <div class="wrap page-title" data-enter>
+    <nav class="crumbs" aria-label="Đường dẫn"><a href="index.html">Trang chủ</a><span aria-hidden="true">/</span><span aria-current="page">Liên hệ</span></nav>
+    <h1 class="t-h1">Liên hệ</h1>
+    <p class="t-body-lg">Hỏi về chỗ đã đặt, góp ý, hoặc muốn hợp tác. Nhắn Zalo là nhanh nhất.</p>
+  </div>
+
+  <div class="wrap contact">
+    <div class="contact__info">
+      <h2 class="sr-only">Cách liên hệ</h2>
+      <ul class="contact-list">
+        <li><a class="contact-row" href="https://zalo.me/02923868868" target="_blank" rel="noopener"><span class="i i-zalo"></span><span class="contact-row__txt"><span>Zalo</span><b>Chạm Nghề · 0292 3868 868</b></span><span class="contact-row__go">Nhắn tin<span class="i i-right"></span></span></a></li>
+        <li><a class="contact-row" href="tel:02923868868"><span class="i i-phone"></span><span class="contact-row__txt"><span>Hotline</span><b>0292 3868 868</b></span><span class="contact-row__go">Gọi<span class="i i-right"></span></span></a></li>
+        <li><a class="contact-row" href="mailto:xinchao@chamnghe.vn"><span class="i i-mail"></span><span class="contact-row__txt"><span>Email</span><b>xinchao@chamnghe.vn</b></span><span class="contact-row__go">Gửi email<span class="i i-right"></span></span></a></li>
+        <li><a class="contact-row" href="https://www.google.com/maps/search/?api=1&amp;query=81+Hai+B%C3%A0+Tr%C6%B0ng%2C+Ninh+Ki%E1%BB%81u%2C+C%E1%BA%A7n+Th%C6%A1" target="_blank" rel="noopener"><span class="i i-pin"></span><span class="contact-row__txt"><span>Văn phòng</span><b>Tầng 4, 81 Hai Bà Trưng, Ninh Kiều, Cần Thơ</b></span><span class="contact-row__go">Chỉ đường<span class="i i-right"></span></span></a></li>
+        <li><div class="contact-row contact-row--static"><span class="i i-clock"></span><span class="contact-row__txt"><span>Giờ làm việc</span><b>8:00 – 21:00, cả tuần</b></span><span class="contact-open" data-open-now hidden></span></div></li>
+      </ul>
+      <a class="media contact-map" href="https://www.google.com/maps/search/?api=1&amp;query=81+Hai+B%C3%A0+Tr%C6%B0ng%2C+Ninh+Ki%E1%BB%81u%2C+C%E1%BA%A7n+Th%C6%A1" target="_blank" rel="noopener" aria-label="Mở văn phòng Chạm Nghề ở Cần Thơ trên Google Maps">
+        <img src="assets/img/b5d6ff5f6e.webp" alt="Bản đồ vẽ tay vùng đồng bằng sông Cửu Long với sông, rặng dừa và lò gốm" width="640" height="260" loading="lazy">
+        <span class="contact-map__tag"><span class="i i-map"></span>Mở Google Maps</span>
+      </a>
+    </div>
+
+    <div class="form-card" data-form-card id="gui-tin-nhan">
+      <form data-validate data-store="contactMessages" data-ok-toast="Đã gửi tin nhắn cho Chạm Nghề." novalidate aria-labelledby="ct-title">
+        <h2 class="t-h4" id="ct-title">Gửi tin nhắn</h2>
+        <fieldset>
+          <legend class="sr-only">Nội dung tin nhắn</legend>
+          <div class="field">
+            <label class="field__label" for="ct-name">Họ và tên</label>
+            <input class="input" id="ct-name" name="name" type="text" placeholder="Họ và tên của bạn" autocomplete="name" required data-prefill="name" aria-describedby="ct-name-err" data-err-required="Bạn ghi họ tên giúp nhé">
+            <p class="field__error" id="ct-name-err"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="ct-contact">Email hoặc số điện thoại</label>
+            <input class="input" id="ct-contact" name="contact" type="text" inputmode="email" placeholder="Để Chạm Nghề trả lời" autocomplete="email" required data-rule="contact" data-prefill="email" aria-describedby="ct-contact-err" data-err-required="Cần email hoặc số điện thoại để Chạm Nghề trả lời">
+            <p class="field__error" id="ct-contact-err"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="ct-topic">Chủ đề</label>
+            <div class="select-wrap">
+              <select class="select" id="ct-topic" name="topic">
+                <option value="cho-da-dat" selected>Chỗ đã đặt</option>
+                <option value="gop-y">Góp ý</option>
+                <option value="hop-tac">Hợp tác</option>
+                <option value="tuyen-dung">Tuyển dụng</option>
+                <option value="bao-chi">Báo chí</option>
+                <option value="khac">Việc khác</option>
+              </select>
+              <span class="i i-down"></span>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="ct-message">Nội dung</label>
+            <textarea class="textarea" id="ct-message" name="message" rows="5" placeholder="Nếu hỏi về chỗ đã đặt, ghi kèm mã đặt chỗ." required minlength="10" aria-describedby="ct-message-err" data-err-required="Bạn viết vài dòng cần hỏi giúp nhé" data-err-short="Bạn viết thêm một chút để Chạm Nghề hiểu rõ"></textarea>
+            <p class="field__error" id="ct-message-err"></p>
+          </div>
+        </fieldset>
+        <button class="btn btn-primary btn--52 btn--block" type="submit">Gửi</button>
+      </form>
+      <div class="form-done" hidden tabindex="-1" role="status">
+        <span class="form-done__ico"><span class="i i-check"></span></span>
+        <h2 class="t-h4">Đã gửi tin nhắn</h2>
+        <p>Chạm Nghề sẽ trả lời qua <b data-fill="contact"></b> trong giờ làm việc, 8:00 – 21:00. Việc gấp thì nhắn Zalo cho nhanh.</p>
+        <button class="btn btn-outline btn--44" type="button" data-form-again>Gửi tin nhắn khác</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="wrap contact-more" aria-label="Tuyển dụng và báo chí">
+    <div class="contact-more__item" id="tuyen-dung" data-flash>
+      <h2 class="t-h5">Tuyển dụng</h2>
+      <p class="c-muted">Chạm Nghề chưa mở vị trí tuyển dụng nào. Bạn muốn cộng tác chụp ảnh, viết bài về làng nghề miền Tây thì gửi tin nhắn chủ đề Tuyển dụng, kèm vài bài đã làm.</p>
+      <a class="link-arrow" href="#gui-tin-nhan" data-set-topic="tuyen-dung">Gửi tin nhắn<span class="i i-right"></span></a>
+    </div>
+    <div class="contact-more__item" id="bao-chi" data-flash>
+      <h2 class="t-h5">Báo chí</h2>
+      <p class="c-muted">Cần ảnh, thông tin về các làng nghề hoặc muốn hẹn phỏng vấn nghệ nhân, bạn gửi email tới xinchao@chamnghe.vn hoặc gửi tin nhắn chủ đề Báo chí.</p>
+      <a class="link-arrow" href="#gui-tin-nhan" data-set-topic="bao-chi">Gửi tin nhắn<span class="i i-right"></span></a>
+    </div>
+  </section>
+</main>

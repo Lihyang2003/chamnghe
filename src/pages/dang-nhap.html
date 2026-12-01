@@ -1,0 +1,53 @@
+<!--meta
+title: Đăng nhập · Chạm Nghề
+description: Đăng nhập Chạm Nghề để đặt chỗ, xem chuyến đi và Sổ nghề của bạn.
+layout: auth
+css: p-auth
+js: p-auth
+-->
+<main id="main" class="auth">
+  <div class="auth__side">
+    <a class="auth__logo" href="index.html" aria-label="Chạm Nghề, về trang chủ"><img src="assets/img/1fe5392305.webp" alt="" width="170" height="36"></a>
+    <div class="auth__body" data-enter>
+      <h1 class="t-h2">Đăng nhập</h1>
+      <p class="auth__lead">Để đặt chỗ, xem chuyến đi và Sổ nghề của bạn.</p>
+      <p class="auth__lead auth__msg" data-auth-msg role="status"></p>
+      <div class="note note--warn" data-lock hidden role="alert">
+        <span class="i i-alert"></span>
+        <div class="note__body">
+          <p>Tài khoản tạm khóa 15 phút vì nhập sai mật khẩu 5 lần.</p>
+          <a class="tlink" href="quen-mat-khau.html" data-lock-reset>Đặt lại mật khẩu ngay</a>
+        </div>
+      </div>
+      <button class="btn btn-line btn--52 btn--block" type="button" data-social="google">Tiếp tục với Google</button>
+      <button class="btn btn-line btn--52 btn--block" type="button" data-social="zalo"><span class="i i-zalo"></span>Tiếp tục với Zalo</button>
+      <p class="auth__or">hoặc dùng email</p>
+      <form class="auth__body auth__form" data-login novalidate>
+        <div class="field">
+          <label class="field__label" for="li-email">Email</label>
+          <input class="inp" id="li-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="minhanh@email.com" required aria-describedby="li-email-err">
+          <p class="ferr" id="li-email-err" aria-live="polite"><span><span class="i i-alert"></span><span data-msg></span></span></p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="li-pw">Mật khẩu</label>
+          <div class="inp-wrap">
+            <input class="inp" id="li-pw" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required aria-describedby="li-pw-err">
+            <button class="pw-toggle" type="button" aria-pressed="false" aria-label="Hiện mật khẩu" aria-controls="li-pw">Hiện</button>
+          </div>
+          <p class="ferr" id="li-pw-err" aria-live="polite"><span><span class="i i-alert"></span><span data-msg></span></span></p>
+        </div>
+        <div class="auth__row">
+          <label class="cbox"><input type="checkbox" name="remember" checked><span class="cbox__box"><span class="i i-check"></span></span><span>Ghi nhớ đăng nhập</span></label>
+          <a class="tlink" href="quen-mat-khau.html" data-forgot>Quên mật khẩu?</a>
+        </div>
+        <button class="btn btn-primary btn--52 btn--block" type="submit">Đăng nhập</button>
+      </form>
+      <p class="auth__alt">Chưa có tài khoản? <a class="tlink" href="dang-ky.html">Tạo tài khoản</a></p>
+    </div>
+    <p class="auth__foot">© 2026 Chạm Nghề · Điều khoản · Bảo mật</p>
+  </div>
+  <figure class="auth__photo">
+    <img src="assets/img/21d340adb1.webp" alt="Người chèo xuồng chở chậu cúc vàng trên kênh ở làng hoa Sa Đéc" width="1024" height="1280" fetchpriority="high">
+    <figcaption class="auth__chip"><span class="i i-pin"></span>Làng hoa Sa Đéc, Đồng Tháp</figcaption>
+  </figure>
+</main>

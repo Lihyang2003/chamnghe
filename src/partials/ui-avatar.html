@@ -1,0 +1,30 @@
+<div class="ov" data-overlay="avatar" hidden role="dialog" aria-modal="true" aria-labelledby="avatar-title">
+  <div class="ov__scrim"></div>
+  <div class="dialog confirm avd" style="--w: 480px">
+    <div class="avd__head">
+      <h2 class="confirm__title" id="avatar-title">Đổi ảnh đại diện</h2>
+      <button class="avd__close" type="button" data-close aria-label="Đóng"><span class="i i-x"></span></button>
+    </div>
+    <div class="avd__stage" data-av-stage tabindex="0" aria-label="Kéo để chỉnh vị trí ảnh, dùng phím mũi tên để dịch ảnh">
+      <img src="assets/img/4052e65750.webp" alt="Ảnh đại diện đang chọn" data-av-img draggable="false">
+      <span class="avd__ring" aria-hidden="true"></span>
+      <span class="avd__drop" aria-hidden="true">Thả ảnh vào đây</span>
+    </div>
+    <div class="avd__zoom">
+      <button class="avd__step" type="button" data-av-zoom="-1" aria-label="Thu nhỏ"><span class="i i-minus"></span></button>
+      <input class="avd__range" type="range" min="1" max="3" step="0.01" value="1" data-av-range aria-label="Phóng to ảnh">
+      <button class="avd__step" type="button" data-av-zoom="1" aria-label="Phóng to"><span class="i i-plus"></span></button>
+    </div>
+    <div class="avd__presets" role="group" aria-label="Ảnh có sẵn">
+      <button class="avd__preset" type="button" data-av-preset="assets/img/4052e65750.webp" aria-pressed="false" aria-label="Ảnh chân dung"><img src="assets/img/eed6886a41.webp" alt="" width="44" height="44"></button>
+      <button class="avd__preset" type="button" data-av-preset="assets/img/2c4390e556.webp" aria-pressed="false" aria-label="Ảnh gốm"><img src="assets/img/2c4390e556.webp" alt="" width="44" height="44"></button>
+      <button class="avd__preset" type="button" data-av-preset="assets/img/4e4c6e169e.webp" aria-pressed="false" aria-label="Ảnh dệt chiếu"><img src="assets/img/4e4c6e169e.webp" alt="" width="44" height="44"></button>
+      <button class="avd__preset" type="button" data-av-preset="assets/img/9df7846517.webp" aria-pressed="false" aria-label="Ảnh lụa"><img src="assets/img/9df7846517.webp" alt="" width="44" height="44"></button>
+      <button class="avd__preset" type="button" data-av-preset="assets/img/49d7532c2f.webp" aria-pressed="false" aria-label="Ảnh kẹo dừa"><img src="assets/img/49d7532c2f.webp" alt="" width="44" height="44"></button>
+    </div>
+    <div class="avd__foot">
+      <label class="btn btn-line avd__pick"><span class="i i-camera"></span>Chọn ảnh khác<input class="sr-only" type="file" accept="image/*" data-av-file></label>
+      <button class="btn btn-primary" type="button" data-av-save>Lưu ảnh</button>
+    </div>
+  </div>
+</div>

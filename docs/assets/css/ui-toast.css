@@ -1,0 +1,17 @@
+/* Lớp phủ · Thông báo nhanh (Figma 378:5698: Toast 378:5735, Toast/error 378:5742).
+   Ghi đè kiểu toast trong base.css: chữ 16px, icon 20px (dấu tích vàng / chấm than cam), toast lỗi cũng nền tối. */
+.toast { gap: 12px; padding: 14px 20px 14px 16px; border-radius: 14px; font: 500 16px/24px var(--font-body); box-shadow: var(--shadow-md); }
+.toast__dot { width: 20px; height: 20px; border-radius: 0; background: url(../icons/icon-check-12.svg) center / contain no-repeat; }
+.toast a, .toast button { font: 600 14px/20px var(--font-body); color: var(--text-accent); text-decoration: none; padding: 4px 0; border-radius: 4px; text-underline-offset: 3px; }
+.toast a:hover, .toast button:hover { text-decoration: underline; }
+.toast--error { background: var(--bg-inverse); }
+.toast--error .toast__dot { background: url(../icons/icon-alert-2.svg) center / contain no-repeat; }
+.toast--error a, .toast--error button { color: var(--text-accent); text-decoration: none; }
+@media (max-width: 640px) {
+  .toast { font-size: 15px; line-height: 22px; }
+  .toasts { bottom: 20px; }
+}
+/* Nút đóng (×) như Figma "Close button · Nền tối": dùng khi CN.toast thêm <button class="toast__x"> */
+.toast .toast__x { display: grid; place-items: center; width: 32px; height: 32px; margin: -6px -10px -6px 0; padding: 0; border-radius: 50%; color: var(--neutral-400); transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease); }
+.toast .toast__x:hover { background: rgba(255, 252, 248, 0.1); color: var(--text-on-dark); text-decoration: none; }
+.toast .toast__x .i { --s: 18px; }

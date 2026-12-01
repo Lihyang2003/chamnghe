@@ -1,0 +1,45 @@
+<!--meta
+title: Đặt mật khẩu mới · Chạm Nghề
+description: Đặt mật khẩu mới cho tài khoản Chạm Nghề.
+layout: auth
+css: p-auth
+js: p-auth
+-->
+<main id="main" class="auth">
+  <div class="auth__side">
+    <a class="auth__logo" href="index.html" aria-label="Chạm Nghề, về trang chủ"><img src="assets/img/1fe5392305.webp" alt="" width="170" height="36"></a>
+    <div class="auth__body" data-enter>
+      <h1 class="t-h2">Đặt mật khẩu mới</h1>
+      <p class="auth__lead" data-reset-lead>Cho tài khoản <span data-reset-email>của bạn</span>.</p>
+      <form class="auth__body auth__form" data-reset novalidate>
+        <div class="field">
+          <label class="field__label" for="rs-pw">Mật khẩu mới</label>
+          <div class="inp-wrap">
+            <input class="inp" id="rs-pw" name="password" type="password" autocomplete="new-password" placeholder="••••••••••" required aria-describedby="rs-meter rs-rules rs-pw-err">
+            <button class="pw-toggle" type="button" aria-pressed="false" aria-label="Hiện mật khẩu" aria-controls="rs-pw">Hiện</button>
+          </div>
+          <p class="ferr" id="rs-pw-err" aria-live="polite"><span><span class="i i-alert"></span><span data-msg></span></span></p>
+        </div>
+        <div class="meter" id="rs-meter" data-level="0" aria-live="polite"><span class="meter__bar"></span><span class="meter__bar"></span><span class="meter__bar"></span><span class="meter__bar"></span><span class="meter__label"><span class="sr-only">Độ mạnh: </span></span></div>
+        <ul class="rules" id="rs-rules">
+          <li class="rule" data-rule="len"><span class="i i-check"></span>Ít nhất 8 ký tự</li>
+          <li class="rule" data-rule="mix"><span class="i i-check"></span>Có cả chữ và số</li>
+        </ul>
+        <div class="field">
+          <label class="field__label" for="rs-pw2">Nhập lại mật khẩu</label>
+          <div class="inp-wrap">
+            <input class="inp" id="rs-pw2" name="confirm" type="password" autocomplete="new-password" placeholder="••••••••••" required aria-describedby="rs-pw2-err">
+            <button class="pw-toggle" type="button" aria-pressed="false" aria-label="Hiện mật khẩu" aria-controls="rs-pw2">Hiện</button>
+          </div>
+          <p class="ferr" id="rs-pw2-err" aria-live="polite"><span><span class="i i-alert"></span><span data-msg></span></span></p>
+        </div>
+        <button class="btn btn-primary btn--52 btn--block" type="submit">Lưu mật khẩu và đăng nhập</button>
+      </form>
+    </div>
+    <p class="auth__foot">© 2026 Chạm Nghề · Điều khoản · Bảo mật</p>
+  </div>
+  <figure class="auth__photo">
+    <img src="assets/img/8c14100c20.webp" alt="Đôi tay thợ dệt bên khung dệt lụa đen Tân Châu" width="1024" height="1280" fetchpriority="high">
+    <figcaption class="auth__chip"><span class="i i-pin"></span>Xưởng lụa Tân Châu, An Giang</figcaption>
+  </figure>
+</main>

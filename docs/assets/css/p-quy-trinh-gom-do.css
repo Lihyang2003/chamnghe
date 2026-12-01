@@ -1,0 +1,73 @@
+/* Trang 2.2.1 · Quy trình làm gốm đỏ Mang Thít (Figma 371:2734) */
+.qt-title { padding: 32px 0 24px; }
+.qt-title__in { display: grid; gap: 10px; justify-items: start; }
+.qt-title__lead { max-width: 860px; }
+.qt-title .crumbs a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.qt-title .crumbs .qt-crumb-last { color: var(--text-primary); }
+
+/* ---------- Bước: mục lục dính bên trái + nội dung ---------- */
+.qt-steps { display: flex; align-items: flex-start; gap: 72px; padding-top: 24px; padding-bottom: 80px; }
+.qt-index { position: sticky; top: calc(var(--header-h) + 24px); flex: none; width: 260px; padding-top: 8px; }
+.qt-index ol { display: grid; gap: 4px; }
+.qt-index a { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; font: 500 14px/20px var(--font-body); color: var(--text-muted); white-space: nowrap; transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease); }
+.qt-index a b { flex: none; min-width: 9px; font-weight: 600; transition: color var(--dur) var(--ease); }
+.qt-index a span { overflow: hidden; text-overflow: ellipsis; }
+.qt-index a:hover { background: var(--bg-page); color: var(--text-primary); }
+.qt-index a[aria-current="step"] { background: var(--bg-tint); color: var(--text-primary); font-weight: 600; }
+.qt-index a[aria-current="step"] b { color: var(--text-brand); }
+.qt-index a:active { transform: scale(0.98); }
+.qt-index__progress { height: 2px; margin: 16px 12px 0; border-radius: 2px; background: var(--bg-divider); overflow: hidden; }
+.qt-index__progress span { display: block; height: 100%; background: var(--bg-brand); transform: scaleX(0); transform-origin: 0 50%; transition: transform 120ms linear; }
+
+.qt-content { flex: 1 1 0; min-width: 0; display: grid; gap: 56px; }
+.qt-step { display: grid; gap: 14px; scroll-margin-top: calc(var(--header-h) + 24px); }
+.qt-step__head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.qt-step__no { font: 700 32px/40px var(--font-display); font-variation-settings: "opsz" 14; letter-spacing: -0.01em; color: var(--text-brand); }
+.qt-step__time { padding: 4px 10px; border-radius: var(--radius-pill); background: var(--bg-secondary-soft); color: var(--text-secondary); font: 600 12px/16px var(--font-body); white-space: nowrap; }
+.qt-step > p { max-width: 720px; }
+.qt-photo { display: block; width: 100%; height: 440px; padding: 0; border-radius: 20px; cursor: zoom-in; }
+.qt-photo:hover > img { transform: scale(1.03); }
+.qt-photo::after { content: ""; position: absolute; right: 16px; bottom: 16px; width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, 0.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%231c1916' stroke-width='1.7' stroke-linecap='round'%3E%3Cpath d='M12 3.5h4.5V8M8 16.5H3.5V12M16.5 3.5l-5 5M3.5 16.5l5-5'/%3E%3C/svg%3E") center / 18px no-repeat; box-shadow: var(--shadow-sm); opacity: 0; transform: scale(0.8); transition: opacity var(--dur) var(--ease), transform 260ms var(--ease-out); }
+.qt-photo:hover::after, .qt-photo:focus-visible::after { opacity: 1; transform: none; }
+/* Bước vừa được chọn ở mục lục: số bước nháy nhẹ */
+.qt-step.is-flash .qt-step__no { animation: qt-flash 700ms var(--ease-out); }
+@keyframes qt-flash { 0% { transform: none; } 30% { transform: translateY(-3px) scale(1.08); } 100% { transform: none; } }
+.qt-step__no { display: inline-block; }
+
+/* ---------- Kêu gọi đặt chỗ ---------- */
+.qt-cta { background: var(--bg-brand-soft); padding: 56px 0; }
+.qt-cta__in { display: flex; align-items: center; gap: 24px; }
+.qt-cta__copy { flex: 1 1 0; min-width: 0; display: grid; gap: 6px; }
+.qt-cta__actions { display: flex; flex-wrap: wrap; gap: 24px; }
+
+@media (max-width: 1100px) {
+  .qt-steps { gap: 40px; }
+  .qt-index { width: 220px; }
+  .qt-photo { height: 380px; }
+  .qt-cta__in { flex-direction: column; align-items: flex-start; }
+  .qt-cta__actions { gap: 12px; }
+}
+/* Máy tính bảng, điện thoại: mục lục thành dải số ngang dính dưới header */
+@media (max-width: 900px) {
+  .qt-steps { flex-direction: column; align-items: stretch; gap: 24px; padding-top: 8px; }
+  .qt-index { z-index: 20; top: var(--header-h); width: auto; margin-inline: calc(var(--pad) * -1); padding: 10px var(--pad); background: var(--bg-surface); border-bottom: 1px solid var(--border-subtle); box-shadow: 0 8px 20px -14px rgba(28, 25, 22, 0.25); }
+  .qt-index ol { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; scroll-padding-inline: 4px; }
+  .qt-index ol::-webkit-scrollbar { display: none; }
+  .qt-index li { flex: none; }
+  .qt-index a { min-height: 44px; padding: 10px 14px; border: 1px solid var(--border-subtle); border-radius: var(--radius-pill); }
+  .qt-index a span { display: none; }
+  .qt-index a[aria-current="step"] { border-color: var(--bg-tint); }
+  .qt-index a[aria-current="step"] span { display: inline; }
+  .qt-index__progress { margin: 10px 0 0; }
+  .qt-step { scroll-margin-top: calc(var(--header-h) + 96px); }
+  .qt-content { gap: 44px; }
+}
+@media (max-width: 640px) {
+  .qt-title { padding: 20px 0 16px; }
+  .qt-photo { height: 260px; border-radius: 16px; }
+  .qt-step__no, .qt-step__head .t-h3 { font-size: 26px; line-height: 34px; }
+  .qt-steps { padding-bottom: 56px; }
+  .qt-cta { padding: 44px 0; }
+  .qt-cta__actions { width: 100%; }
+  .qt-cta__actions .btn { flex: 1 1 auto; }
+}
